@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get the SONKA app</title>
+  <meta name="description" content="Download SONKA, Ghana's cargo marketplace: find a cargo driver near you, track your goods live, chat and call free." />
+  <link rel="canonical" href="https://sonka.tech/app/" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: #1B2A4A; color: #fff; padding: 24px 16px; min-height: 100vh; }
+    .container { max-width: 440px; margin: 0 auto; text-align: center; padding-top: 24px; }
+    .logo { font-size: 34px; font-weight: 700; letter-spacing: .04em; }
+    .logo span { color: #F5A800; }
+    p { font-size: 15px; line-height: 1.6; color: #D6DCE8; margin: 14px 0; }
+    .btn { display: block; margin: 14px 0; padding: 16px; border-radius: 12px; background: #F5A800; color: #1B2A4A; font-weight: 700; font-size: 17px; text-decoration: none; }
+    .btn.alt { background: transparent; border: 2px solid #F5A800; color: #F5A800; font-size: 15px; }
+    .note { font-size: 13px; color: #A9B3C8; }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="logo">SON<span>KA</span></div>
+    <p>Find a cargo driver near you, track your goods live on the map, and chat and call your driver free.</p>
+
+    <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.teleportprime.sonka">Get it on Google Play</a>
+    <p class="note" id="ios" hidden>The iPhone app is coming soon to the App Store. Until then you can book SONKA drivers from your AI assistant: <a href="/ai/" style="color:#F5A800">sonka.tech/ai</a></p>
+    <a class="btn alt" href="/ai/">Or book from ChatGPT, Claude, Gemini or Grok</a>
+
+    <p class="note">Already have SONKA? Sign in with the same phone number and your bookings are there.</p>
+    <p class="note">Help: WhatsApp 020 955 7396 · calls 053 821 4744</p>
+  </main>
+  <script>
+    // Android phones go straight to Google Play; iPhones see the "coming soon" note.
+    (function () {
+      var ua = navigator.userAgent || '';
+      if (/android/i.test(ua)) { location.replace(document.getElementById('play').href); return; }
+      if (/iphone|ipad|ipod/i.test(ua)) document.getElementById('ios').hidden = false;
+    })();
+  </script>
+</body>
+</html>
