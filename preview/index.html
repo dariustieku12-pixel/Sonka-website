@@ -489,6 +489,20 @@ body.lite .hero-stage{transform:none!important}
   .rise{opacity:1;transform:none}
 }
 </style>
+<style>
+.hero-book{background:rgba(255,255,255,.97);border-radius:18px;padding:16px;max-width:640px;box-shadow:0 18px 50px rgba(0,0,0,.38);margin-top:24px}
+.hero-book+.hero-sub{margin:18px 0 0}
+@media(min-width:601px) and (max-height:820px){.hero h1{font-size:clamp(2.5rem,5.4vw,4.2rem)}.hero-body{padding-top:96px}}
+.hb-label{display:block;color:#1B2A4A;font-weight:700;font-size:1.05rem;margin:0 0 10px}
+.hb-row{display:flex;gap:8px;flex-wrap:wrap}
+.hb-row input{flex:1 1 230px;min-height:52px;border:1.5px solid #D6DBE3;border-radius:12px;padding:12px 14px;font:inherit;font-size:1.02rem;color:#1B2A4A;background:#fff}
+.hb-row select{flex:1 1 150px;min-height:52px;border:1.5px solid #D6DBE3;border-radius:12px;padding:0 10px;font:inherit;font-size:.98rem;color:#1B2A4A;background:#fff}
+.hb-row .btn{flex:1 1 150px;min-height:52px;justify-content:center}
+.hb-row input:focus,.hb-row select:focus{outline:3px solid #F5A800;outline-offset:1px}
+.hb-alt{margin:10px 2px 0;font-size:.86rem;color:#5E666E}
+.hb-alt a{color:#8A5C00;font-weight:600}
+@media(max-width:600px){.hero-sub{display:none}}
+</style>
 </head>
 <body>
 <div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#F5A800;color:#1B2A4A;font:700 14px/1.3 system-ui,sans-serif;text-align:center;padding:8px 12px">PREVIEW of the new sonka.tech homepage, not live yet</div>
@@ -518,9 +532,9 @@ body.lite .hero-stage{transform:none!important}
   <a class="brand" href="#top"><span class="brand-mark">S</span><span class="brand-name">SONKA</span></a>
   <div class="nav-links">
     <a href="#load">Move something</a><a href="#watch">Watch</a>
-    <a href="#fleet">The fleet</a><a href="/booking/">Book</a><a href="#drivers">Drive with us</a>
+    <a href="#fleet">The fleet</a><a href="#get">Get the app</a><a href="#drivers">Drive with us</a>
   </div>
-  <a href="#get" class="btn btn-gold btn-sm">Download app</a>
+  <a href="/booking/" class="btn btn-gold btn-sm">Book a driver</a>
 </nav>
 
 <main class="page" id="top">
@@ -539,12 +553,25 @@ body.lite .hero-stage{transform:none!important}
   <div class="hero-body wrap">
     <div class="eyebrow"><span class="pulse"></span> Ghana's cargo marketplace</div>
     <h1><span id="hHead">Whatever you're moving</span><span class="amber" id="hAmber">someone nearby can carry it.</span></h1>
+    <form class="hero-book" action="/booking/" method="get" role="search" aria-label="Find a cargo driver">
+      <label class="hb-label" for="hbPickup">Where are the goods?</label>
+      <div class="hb-row">
+        <input id="hbPickup" name="pickup" type="text" maxlength="80" placeholder="e.g. Kejetia Market, Kumasi" autocomplete="off" required>
+        <select name="vehicle" aria-label="Vehicle">
+          <option value="">Any vehicle</option>
+          <option value="aboboyaa">Aboboyaa</option>
+          <option value="motorcargo">Two Tyres</option>
+          <option value="medium_truck">Abosokia Macho</option>
+          <option value="mini_bus">Light vehicle</option>
+          <option value="kia_truck">Kia truck</option>
+          <option value="rhino_truck">Rhino truck</option>
+          <option value="trailer">Trailer</option>
+        </select>
+        <button class="btn btn-gold" type="submit">Find drivers</button>
+      </div>
+      <p class="hb-alt">Free, no app needed. Or <a href="/ai/">book with ChatGPT or Claude</a> · <a href="#get">get the app</a></p>
+    </form>
     <p class="hero-sub" id="hSub">Cement, foodstuffs, drinks, timber, furniture — find a cargo driver close to you, agree your own price, and watch them come.</p>
-    <div class="hero-cta">
-      <a href="#get" class="btn btn-gold">Download free</a>
-      <a href="/booking/" class="btn btn-ghost">Book in your browser</a>
-      <a href="#load" class="btn btn-ghost">What are you moving?</a>
-    </div>
     <div class="hero-foot">
       <div class="dots" id="dots" role="tablist" aria-label="Hero slides"></div>
       <span class="slide-cap" id="cap">Aboboyaa · Kwadaso market run</span>
@@ -587,7 +614,7 @@ body.lite .hero-stage{transform:none!important}
           <div class="negotiate"><span>🤝</span>
             <div><b>You set the price.</b> SONKA doesn't fix rates — you and the driver agree before the trip starts, the way it's always been done.</div>
           </div>
-          <a href="#get" class="btn btn-ink">Book this on SONKA</a>
+          <a href="/booking/" class="btn btn-ink" id="mBook">Book this on SONKA</a>
         </div>
       </div>
     </div>
@@ -892,8 +919,8 @@ body.lite .hero-stage{transform:none!important}
 </main>
 
 <div class="sticky" id="sticky">
-  <div class="lbl"><span>Free download</span>Move your goods today</div>
-  <a href="#get" class="btn btn-gold btn-sm">Get SONKA</a>
+  <div class="lbl"><span>No app needed</span>Book a driver now</div>
+  <a href="/booking/" class="btn btn-gold btn-sm">Book now</a>
 </div>
 
 <script>
@@ -1029,7 +1056,7 @@ $('#tickRun').innerHTML=(()=>{const h=TICKS.map(([w,p,t])=>
   faces.forEach((f,n)=>f.classList.toggle('front',n===idx));
   if(Math.abs(target-angle)>.05)raf=requestAnimationFrame(render);else raf=null;}
  function kick(){if(!raf)raf=requestAnimationFrame(render);}
- function paint(n){const c=CARGO[n],v=VEHICLES[c.veh];
+ function paint(n){const c=CARGO[n],v=VEHICLES[c.veh];const mb=$('#mBook');if(mb)mb.href='/booking/?vehicle='+encodeURIComponent(c.veh);
   nm.textContent=v.name;why.textContent=c.why;capEl.textContent=v.cap.replace(/^Up to /,'');pr.textContent=v.carries;
   img.classList.remove('on');const pre=new Image();
   pre.onload=()=>{img.src=c.md;img.alt=c.nm+' carried by a '+v.name;img.classList.add('on');};

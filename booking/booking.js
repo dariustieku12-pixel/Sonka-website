@@ -963,6 +963,27 @@
     });
 
     var next = await finishSignIn();
+
+    // Arriving from the homepage's "Where are the goods?" box (or "Book this
+    // on SONKA"): ?pickup=...&vehicle=... start the search straight away.
+    // Values go only into the input and the search; never into the page as HTML.
+    if (!next) {
+      var q = new URLSearchParams(location.search);
+      var qPickup = String(q.get('pickup') || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+      var qVehicle = String(q.get('vehicle') || '');
+      if (qPickup || qVehicle) {
+        try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+        // "Any vehicle" (empty) or an unknown value clears an older choice.
+        if (q.has('vehicle')) draft.vehicle = VEHICLES.some(function (v) { return v.id === qVehicle; }) ? qVehicle : '';
+        if (qPickup) { draft.pickup = qPickup; $('#pickup').value = qPickup; }
+        saveDraft();
+        renderVehicles();
+        go('find', true);
+        if (qPickup.length >= 2) onFind({ preventDefault: function () {} });
+        else $('#pickup').focus();
+        return;
+      }
+    }
     go(next || location.hash.slice(1) || 'find', true);
   }
 
