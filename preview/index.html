@@ -641,10 +641,21 @@ body.lite .hero-stage{transform:none!important}
     </div>
     <h3 class="demo-h rise">Now watch a booking happen</h3>
     <p class="demo-p rise">A real booking in the SONKA app, recorded on two phones: the customer books, the driver gets it, the trip shows live. About a minute.</p>
-    <video class="rise" controls preload="none" playsinline poster="/flyers/assets/web/booking-demo-poster-b.webp" style="display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)">
-      <source src="/videos/booking-demo-2026-12b.mp4" type="video/mp4">
+    <video class="rise" controls preload="none" playsinline poster="/flyers/assets/web/booking-demo-poster-c.webp" style="display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)">
+      <source src="/videos/booking-demo-2026-12c.mp4" type="video/mp4">
       Your browser cannot play this video.
     </video>
+    <h3 class="demo-h rise">Or just ask ChatGPT or Claude</h3>
+    <p class="demo-p rise">Type what you are moving, in English or Twi. SONKA finds drivers near your goods and books the one you choose, right in the chat. This is a real booking with SONKA's test drivers, the one OpenAI's reviewers watched before approving SONKA in ChatGPT.</p>
+    <div class="vid-facade rise" id="vidFacadeAi" role="button" tabindex="0" aria-label="Play: booking SONKA drivers in ChatGPT">
+      <img src="/flyers/assets/web/chatgpt-demo-poster.webp" alt="ChatGPT finding SONKA aboboyaa drivers near Kejetia market, Kumasi" loading="lazy" decoding="async">
+      <div class="play"><span>▶</span></div>
+    </div>
+    <div class="rise" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px">
+      <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b0e5522c0a08191a5eb756f1f2d21be" class="btn btn-gold btn-sm" target="_blank" rel="noopener">Book with ChatGPT</a>
+      <a href="https://claude.ai/directory/connectors/sonka" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Book with Claude</a>
+      <a href="/ai/" class="btn btn-ghost btn-sm">How it works</a>
+    </div>
   </div>
 </section>
 
@@ -985,6 +996,12 @@ $('#tickRun').innerHTML=(()=>{const h=TICKS.map(([w,p,t])=>
 /* VIDEO FACADE */
 (function(){const f=$('#vidFacade');if(!f)return;
  function load(){f.innerHTML='<iframe src="https://www.youtube.com/embed/HiEcIh7kMg4?autoplay=1" title="SONKA app walkthrough" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';}
+ f.addEventListener('click',load);
+ f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+})();
+/* VIDEO FACADE: booking in ChatGPT (the video OpenAI's reviewers saw) */
+(function(){const f=$('#vidFacadeAi');if(!f)return;
+ function load(){f.innerHTML='<iframe src="https://www.youtube.com/embed/wCLKhKYndhU?autoplay=1" title="Booking SONKA drivers in ChatGPT" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';}
  f.addEventListener('click',load);
  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
 })();
