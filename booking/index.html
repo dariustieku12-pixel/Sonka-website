@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Only this page's own files, SONKA's API and SONKA's vehicle photos. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://res.cloudinary.com; connect-src https://api.sonkagh.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Book a cargo driver · SONKA</title>
+  <meta name="description" content="Book a SONKA cargo driver in Ghana from your browser: aboboyaa, Abosokia Macho, light vehicles, Kia and Rhino trucks and trailers. No app needed." />
+  <link rel="canonical" href="https://sonka.tech/booking/" />
+  <meta name="theme-color" content="#1B2A4A" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="booking.css" />
+  <script src="booking.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">SON<span>KA</span></a>
+    <nav class="nav">
+      <button type="button" class="link" id="nav-mine">My bookings</button>
+      <button type="button" class="link" id="nav-out" hidden>Sign out</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <noscript><p class="card">This page needs JavaScript switched on. You can also book in the SONKA app: <a href="/app/">sonka.tech/app</a></p></noscript>
+    <div id="notice" class="notice" role="alert" hidden></div>
+
+    <!-- 1. Where are the goods? -->
+    <section id="step-find" class="step">
+      <h1 tabindex="-1">Book a cargo driver</h1>
+      <p class="lede">Find SONKA drivers near your goods and book one. No app needed.</p>
+      <form id="find-form" class="card" novalidate>
+        <label for="pickup">Where are the goods?</label>
+        <input id="pickup" type="text" autocomplete="off" placeholder="e.g. Kejetia Market, Kumasi" maxlength="80" />
+        <p class="hint">A market, landmark, station, area or GhanaPost GPS address.</p>
+        <fieldset>
+          <legend>Vehicle</legend>
+          <div id="vehicles" class="chips"></div>
+          <p id="vehicle-load" class="hint"></p>
+        </fieldset>
+        <button type="submit" class="btn" id="find-btn">Find drivers</button>
+      </form>
+      <p class="small muted">Want live tracking and free calls with your driver? Get the app: <a href="/app/">sonka.tech/app</a></p>
+    </section>
+
+    <!-- 2. Choose drivers -->
+    <section id="step-results" class="step" hidden>
+      <button type="button" class="back" data-go="find">← Change place or vehicle</button>
+      <h1 tabindex="-1">Drivers near your goods</h1>
+      <p id="results-found" class="small muted"></p>
+      <p class="hint">Choose up to 3. Each has 5 minutes to accept; if more than one accepts, you choose one.</p>
+      <ul id="drivers" class="drivers"></ul>
+      <div class="sticky"><button type="button" class="btn" id="to-details" disabled>Choose a driver</button></div>
+    </section>
+
+    <!-- 3. The job -->
+    <section id="step-details" class="step" hidden>
+      <button type="button" class="back" data-go="results">← Back to drivers</button>
+      <h1 tabindex="-1">Your job</h1>
+      <form id="details-form" class="card" novalidate>
+        <label for="landmark">Pickup spot <span class="opt">(optional)</span></label>
+        <input id="landmark" type="text" maxlength="40" placeholder="e.g. opposite the blue gate" />
+        <label for="dropoff">Where are the goods going?</label>
+        <input id="dropoff" type="text" maxlength="120" placeholder="e.g. Adum, near the post office" />
+        <label for="goods">What are you moving?</label>
+        <input id="goods" type="text" maxlength="300" placeholder="e.g. 10 bags of cement" />
+        <fieldset>
+          <legend>When?</legend>
+          <div id="when" class="chips"></div>
+          <label for="when-detail" class="sub">Time or day <span class="opt" id="when-opt">(optional)</span></label>
+          <input id="when-detail" type="text" maxlength="40" placeholder="e.g. 3 pm" />
+        </fieldset>
+        <label for="price">Your price idea, in GHS <span class="opt">(optional)</span></label>
+        <input id="price" type="text" inputmode="decimal" maxlength="7" placeholder="e.g. 150" />
+        <p class="hint">The driver decides. You agree the price with him on the phone.</p>
+        <label class="check"><input type="checkbox" id="riding" /> Someone will ride with the goods</label>
+        <label class="check"><input type="checkbox" id="loading" /> I need help loading</label>
+        <label for="note">Note for the driver <span class="opt">(optional)</span></label>
+        <input id="note" type="text" maxlength="200" />
+        <button type="submit" class="btn">Check your request</button>
+      </form>
+    </section>
+
+    <!-- 4. Check and send -->
+    <section id="step-review" class="step" hidden>
+      <button type="button" class="back" data-go="details">← Change details</button>
+      <h1 tabindex="-1">Check and send</h1>
+      <dl id="summary" class="card summary"></dl>
+      <div id="signin-box" class="card" hidden>
+        <p><strong>Sign in with your phone number to send.</strong> SONKA texts you a code on its sign-in page. Your SONKA app stays signed in.</p>
+        <label class="check"><input type="checkbox" id="remember" checked /> Keep me signed in on this device</label>
+        <p class="hint">Using a shared computer? Untick this.</p>
+        <button type="button" class="btn" id="signin">Sign in and continue</button>
+      </div>
+      <div id="send-box" hidden>
+        <p class="hint">Your request reaches the drivers at once and they may set off, so send it only when you are ready.</p>
+        <button type="button" class="btn" id="send">Send request</button>
+      </div>
+    </section>
+
+    <!-- 5. The request -->
+    <section id="step-job" class="step" hidden>
+      <h1 tabindex="-1">Your request</h1>
+      <div id="job" aria-live="polite"></div>
+      <p class="small muted">SONKA also texts you when your driver accepts, arrives and delivers. For live tracking and free chat with your driver, get the app: <a href="/app/">sonka.tech/app</a></p>
+      <button type="button" class="btn ghost" data-go="find">Book another driver</button>
+    </section>
+
+    <!-- My bookings -->
+    <section id="step-mine" class="step" hidden>
+      <button type="button" class="back" data-go="find">← Book a driver</button>
+      <h1 tabindex="-1">My bookings</h1>
+      <div id="mine" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Help: WhatsApp <strong>020 955 7396</strong> · calls <strong>053 821 4744</strong></p>
+    <p><a href="/terms-of-service.html">Terms</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/ai/">Book with ChatGPT or Claude</a> · <a href="/">sonka.tech</a></p>
+    <p>TELE-PORT PRIME GHANA LTD, Kumasi, Ghana</p>
+  </footer>
+</body>
+</html>
