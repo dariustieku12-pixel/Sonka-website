@@ -530,7 +530,7 @@ body.lite .hero-stage{transform:none!important}
   <div class="hero-stage" id="stage">
     <div class="slide on"><img src="/flyers/assets/web/aboboyaa-loaded-lg.webp" alt="Aboboyaa loaded with cement and timber at a Kumasi market at golden hour" width="1600" height="1200" fetchpriority="high"></div>
     <div class="slide"><img src="/flyers/assets/web/foodstuffs-lg.webp" alt="Sacks of rice, yam and plantain at a Ghanaian market" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/flyers/assets/web/trailer-drinks-lg.webp" alt="Trailer carrying crates of drinks" loading="lazy" decoding="async"></div>
+    <div class="slide"><img src="/flyers/assets/web/kia-appliances-lg.webp" alt="SONKA truck carrying a fridge, TV, washing machine and microwave" loading="lazy" decoding="async"></div>
     <div class="slide"><img src="/flyers/assets/web/cement-lg.webp" alt="Cement bags being loaded for delivery" loading="lazy" decoding="async"></div>
     <div class="slide"><img src="/flyers/assets/web/wood-lg.webp" alt="Timber loaded for transport" loading="lazy" decoding="async"></div>
   </div>
@@ -900,19 +900,18 @@ const FX = !RM && !LITE;
 
 const W='/flyers/assets/web/';
 const VEHICLES={
-  aboboyaa:{name:'Aboboyaa',img:W+'veh-aboboyaa.webp',cap:'Up to 500 kg',sub:'GHS 15',carries:'Market runs · sacks · small loads'},
-  motorcargo:{name:'Two Tyres',img:W+'veh-motorcargo.webp',cap:'Up to 150 kg',sub:'GHS 15',carries:'Parcels · documents · quick drops'},
-  medium_truck:{name:'Abosokia Macho',img:W+'veh-medium_truck.webp',cap:'Up to 400 kg',sub:'GHS 15',carries:'Shop stock · furniture · mixed goods'},
-  kia_truck:{name:'Kia Truck',img:W+'veh-kia_truck.webp',cap:'Up to 2 tonnes',sub:'GHS 20',carries:'Furniture · foodstuffs · appliances'},
-  mini_bus:{name:'Light Vehicle',img:W+'veh-mini_bus.webp',cap:'Up to 1 tonne',sub:'GHS 20',carries:'Mixed goods · shop stock'},
-  rhino_truck:{name:'Rhino Truck',img:W+'veh-rhino_truck.webp',cap:'Up to 7 tonnes',sub:'GHS 20',carries:'Cement · blocks · timber'},
-  trailer:{name:'Trailer',img:W+'veh-trailer.webp',cap:'20–40 tonnes',sub:'GHS 25',carries:'Containers · distributor loads'}
+  aboboyaa:{name:'Aboboyaa',img:W+'art/veh-aboboyaa.svg',cap:'Up to 500 kg',sub:'GHS 15',carries:'Market runs · sacks · small loads'},
+  motorcargo:{name:'Two Tyres',img:W+'art/veh-motorcargo.svg',cap:'Up to 150 kg',sub:'GHS 15',carries:'Parcels · documents · quick drops'},
+  medium_truck:{name:'Abosokia Macho',img:W+'art/veh-medium_truck.svg',cap:'Up to 400 kg',sub:'GHS 15',carries:'Shop stock · furniture · mixed goods'},
+  kia_truck:{name:'Kia Truck',img:W+'art/veh-kia_truck.svg',cap:'Up to 2 tonnes',sub:'GHS 20',carries:'Furniture · foodstuffs · appliances'},
+  mini_bus:{name:'Light Vehicle',img:W+'art/veh-mini_bus.svg',cap:'Up to 1 tonne',sub:'GHS 20',carries:'Mixed goods · shop stock'},
+  rhino_truck:{name:'Rhino Truck',img:W+'art/veh-rhino_truck.svg',cap:'Up to 7 tonnes',sub:'GHS 20',carries:'Cement · blocks · timber'},
+  trailer:{name:'Trailer',img:W+'art/veh-trailer.svg',cap:'20–40 tonnes',sub:'GHS 25',carries:'Containers · distributor loads'}
 };
 const CARGO=[
  {nm:'Market run',sub:'Sacks & baskets',veh:'aboboyaa',sm:W+'aboboyaa-loaded-sm.webp',md:W+'aboboyaa-loaded-md.webp',why:'Perfect for market days — nips through traffic and drops right at your stall.'},
  {nm:'Foodstuffs',sub:'Yam · rice · maize',veh:'kia_truck',sm:W+'foodstuffs-sm.webp',md:W+'foodstuffs-md.webp',why:'Covered body keeps produce out of sun and rain on the way.'},
  {nm:'Cement',sub:'Blocks & bags',veh:'rhino_truck',sm:W+'cement-sm.webp',md:W+'cement-md.webp',why:'Built for heavy building materials over short and long hauls.'},
- {nm:'Drinks',sub:'Crates & cartons',veh:'trailer',sm:W+'trailer-drinks-sm.webp',md:W+'trailer-drinks-md.webp',why:'For distributor loads — moves hundreds of crates in one trip.'},
  {nm:'Appliances',sub:'Fridge · TV · sofa',veh:'kia_truck',sm:W+'kia-appliances-sm.webp',md:W+'kia-appliances-md.webp',why:'Enclosed and padded — the safe way to move delicate goods.'},
  {nm:'Timber',sub:'Planks & poles',veh:'rhino_truck',sm:W+'wood-sm.webp',md:W+'wood-md.webp',why:'Open bed with a long deck handles awkward, oversized lengths.'},
  {nm:'Hardware',sub:'Pipes & roofing',veh:'kia_truck',sm:W+'appliances-sm.webp',md:W+'appliances-md.webp',why:'Everyday builder loads from the hardware shop to your site.'},
@@ -921,7 +920,7 @@ const CARGO=[
 const SLIDES=[
  {head:"Whatever you're moving",amber:'someone nearby can carry it.',sub:'Cement, foodstuffs, drinks, timber, furniture — find a cargo driver close to you, agree your own price, and watch them come.',cap:'Aboboyaa · Kwadaso market run'},
  {head:'Sacks of maize from the farm',amber:'to your shop by evening.',sub:'Covered trucks that keep produce safe from sun and rain, driven by people who do this every single day.',cap:'Market · Foodstuffs run'},
- {head:'Four hundred crates',amber:'one trip, one price.',sub:'Distributor loads across regions. Agree a rate with the driver before wheels move — no surprises at the other end.',cap:'Trailer · Drinks distribution'},
+ {head:'Fridge, TV, washing machine',amber:'moved with care.',sub:'Covered trucks for appliances and furniture, from the shop to your door. Agree the price with the driver before you load.',cap:'Kia Truck · Appliances'},
  {head:'Cement to site',amber:'before the masons arrive.',sub:'Heavy building materials moved by drivers who know the back roads to your plot.',cap:'Rhino Truck · Building materials'},
  {head:'Timber, poles, awkward lengths',amber:'still a job for somebody.',sub:'The loads other apps refuse. On SONKA there is a vehicle and a driver for it.',cap:'Rhino Truck · Timber haul'}
 ];
