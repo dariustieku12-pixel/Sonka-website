@@ -689,6 +689,7 @@ body.lite .hero-stage{transform:none!important}
     <h2 class="rise">From a market run to a full container.</h2>
     <p class="lede rise" data-d="1">Seven vehicle types, one app, every region in Ghana. Whether it's a bag of rice across Tanoso or forty tonnes down to Tema, there's someone for the job.</p>
     <div class="fleet-grid" id="fleetGrid"></div>
+    <p class="rise" style="font-size:.76rem;line-height:1.55;color:rgba(255,255,255,.55);margin:16px 0 0">Photos: aboboyaa by Nyantakyi and Abosokia Macho by Eyeson, both SONKA drivers. Two Tyres by <a href="https://commons.wikimedia.org/wiki/File:DEGAN_Gabin_(the_motorcyclist_).jpg" target="_blank" rel="noopener" style="color:inherit">DEGAN Gabin</a>, Kia truck by <a href="https://commons.wikimedia.org/wiki/File:JUSTICE_COFFIE_9.png" target="_blank" rel="noopener" style="color:inherit">Justice Coffie</a>, light vehicle by <a href="https://commons.wikimedia.org/wiki/File:A_loading_pickup.jpg" target="_blank" rel="noopener" style="color:inherit">Esthee2010</a>, Rhino truck by <a href="https://commons.wikimedia.org/wiki/File:Kia_Rhino,_Sokpoe_(P1090953).jpg" target="_blank" rel="noopener" style="color:inherit">Matti Blume</a> and trailer by <a href="https://commons.wikimedia.org/wiki/File:Long-vehicle-truck-ghana.jpg" target="_blank" rel="noopener" style="color:inherit">Fquasie</a>, from Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-SA 4.0</a>; cropped, with faces, number plates and phone numbers blurred. These edited photos are shared under the same licence.</p>
     <div class="counts rise" data-d="2">
       <div class="count"><div class="n" data-to="16">0</div><div class="l">Regions covered</div></div>
       <div class="count"><div class="n" data-to="7">0</div><div class="l">Vehicle types</div></div>
@@ -911,13 +912,13 @@ const FX = !RM && !LITE;
 
 const W='/flyers/assets/web/';
 const VEHICLES={
-  aboboyaa:{name:'Aboboyaa',img:W+'art/veh-aboboyaa.svg',cap:'Up to 500 kg',sub:'GHS 15',carries:'Market runs · sacks · small loads'},
-  motorcargo:{name:'Two Tyres',img:W+'art/veh-motorcargo.svg',cap:'Up to 150 kg',sub:'GHS 15',carries:'Parcels · documents · quick drops'},
-  medium_truck:{name:'Abosokia Macho',img:W+'art/veh-medium_truck.svg',cap:'Up to 400 kg',sub:'GHS 15',carries:'Shop stock · furniture · mixed goods'},
-  kia_truck:{name:'Kia Truck',img:W+'art/veh-kia_truck.svg',cap:'Up to 2 tonnes',sub:'GHS 20',carries:'Furniture · foodstuffs · appliances'},
-  mini_bus:{name:'Light Vehicle',img:W+'art/veh-mini_bus.svg',cap:'Up to 1 tonne',sub:'GHS 20',carries:'Mixed goods · shop stock'},
-  rhino_truck:{name:'Rhino Truck',img:W+'art/veh-rhino_truck.svg',cap:'Up to 7 tonnes',sub:'GHS 20',carries:'Cement · blocks · timber'},
-  trailer:{name:'Trailer',img:W+'art/veh-trailer.svg',cap:'20–40 tonnes',sub:'GHS 25',carries:'Containers · distributor loads'}
+  aboboyaa:{name:'Aboboyaa',img:W+'fleet/veh-aboboyaa.webp',cap:'Up to 500 kg',sub:'GHS 15',carries:'Market runs · sacks · small loads'},
+  motorcargo:{name:'Two Tyres',img:W+'fleet/veh-motorcargo.webp',cap:'Up to 150 kg',sub:'GHS 15',carries:'Parcels · documents · quick drops'},
+  medium_truck:{name:'Abosokia Macho',img:W+'veh-medium_truck.webp',cap:'Up to 400 kg',sub:'GHS 15',carries:'Shop stock · furniture · mixed goods'},
+  kia_truck:{name:'Kia Truck',img:W+'fleet/veh-kia_truck.webp',cap:'Up to 2 tonnes',sub:'GHS 20',carries:'Furniture · foodstuffs · appliances'},
+  mini_bus:{name:'Light Vehicle',img:W+'fleet/veh-mini_bus.webp',cap:'Up to 1 tonne',sub:'GHS 20',carries:'Mixed goods · shop stock'},
+  rhino_truck:{name:'Rhino Truck',img:W+'fleet/veh-rhino_truck.webp',cap:'Up to 7 tonnes',sub:'GHS 20',carries:'Cement · blocks · timber'},
+  trailer:{name:'Trailer',img:W+'fleet/veh-trailer.webp',cap:'20–40 tonnes',sub:'GHS 25',carries:'Containers · distributor loads'}
 };
 const CARGO=[
  {nm:'Market run',sub:'Sacks & baskets',veh:'aboboyaa',sm:W+'aboboyaa-loaded-sm.webp',md:W+'aboboyaa-loaded-md.webp',why:'Perfect for market days — nips through traffic and drops right at your stall.'},
