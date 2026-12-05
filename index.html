@@ -58,7 +58,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="flyers/assets/web/aboboyaa-loaded-lg.webp">
+<link rel="preload" as="image" href="/flyers/assets/web/aboboyaa-loaded-lg.webp">
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -488,6 +488,20 @@ body.lite .hero-stage{transform:none!important}
   .rise{opacity:1;transform:none}
 }
 </style>
+<style>
+.hero-book{background:rgba(255,255,255,.97);border-radius:18px;padding:16px;max-width:640px;box-shadow:0 18px 50px rgba(0,0,0,.38);margin-top:24px}
+.hero-book+.hero-sub{margin:18px 0 0}
+@media(min-width:601px) and (max-height:820px){.hero h1{font-size:clamp(2.5rem,5.4vw,4.2rem)}.hero-body{padding-top:96px}}
+.hb-label{display:block;color:#1B2A4A;font-weight:700;font-size:1.05rem;margin:0 0 10px}
+.hb-row{display:flex;gap:8px;flex-wrap:wrap}
+.hb-row input{flex:1 1 230px;min-height:52px;border:1.5px solid #D6DBE3;border-radius:12px;padding:12px 14px;font:inherit;font-size:1.02rem;color:#1B2A4A;background:#fff}
+.hb-row select{flex:1 1 150px;min-height:52px;border:1.5px solid #D6DBE3;border-radius:12px;padding:0 10px;font:inherit;font-size:.98rem;color:#1B2A4A;background:#fff}
+.hb-row .btn{flex:1 1 150px;min-height:52px;justify-content:center}
+.hb-row input:focus,.hb-row select:focus{outline:3px solid #F5A800;outline-offset:1px}
+.hb-alt{margin:10px 2px 0;font-size:.86rem;color:#5E666E}
+.hb-alt a{color:#8A5C00;font-weight:600}
+@media(max-width:600px){.hero-sub{display:none}}
+</style>
 </head>
 <body>
 <!-- Vehicle marks. Geometry mirrors Sonka-mobile/constants/vehicleMarks.ts —
@@ -500,6 +514,7 @@ body.lite .hero-stage{transform:none!important}
 <symbol id="vm-motorcargo" viewBox="0 0 52 32"><path fill="#E4572E" d="M13 24l6-9h6l3 4h5v3h-7l-3-4h-2l-4 6z"/><path fill="#E4572E" d="M20 12h6v2h-6z"/><path fill="#8E2F14" d="M31 11h12v8H31z"/><circle fill="#242B3C" cx="13" cy="25" r="5"/><circle fill="#242B3C" cx="38" cy="25" r="5"/></symbol>
 <symbol id="vm-kia_truck" viewBox="0 0 52 32"><path fill="#2E86AB" d="M6 15l5-6h9v6h-3z"/><path fill="#D8EBF7" d="M12 11h6v4h-9z"/><path fill="#2E86AB" d="M6 15h14v8H6z"/><path fill="#1B5C7A" d="M20 10h24v13H20z"/><circle fill="#242B3C" cx="13" cy="25" r="4.5"/><circle fill="#242B3C" cx="36" cy="25" r="4.5"/></symbol>
 <symbol id="vm-rhino_truck" viewBox="0 0 52 32"><path fill="#7B4B94" d="M4 12l4-6h9v6h-4z"/><path fill="#D8EBF7" d="M9 8h6v4h-8z"/><path fill="#7B4B94" d="M4 12h13v11H4z"/><path fill="#54306A" d="M17 5h30v18H17z"/><circle fill="#242B3C" cx="11" cy="25" r="4.5"/><circle fill="#242B3C" cx="34" cy="25" r="4.5"/><circle fill="#242B3C" cx="43" cy="25" r="4.5"/></symbol>
+<symbol id="vm-medium_truck" viewBox="0 0 52 32"><path fill="#9C6B3C" d="M6 15l5-6h9v6h-3z"/><path fill="#D8EBF7" d="M12 11h6v4h-9z"/><path fill="#9C6B3C" d="M6 15h14v8H6z"/><path fill="#6E4A28" d="M20 16h24v7H20z"/><path fill="#6E4A28" d="M42 12h2v4h-2z"/><circle fill="#242B3C" cx="13" cy="25" r="4.5"/><circle fill="#242B3C" cx="36" cy="25" r="4.5"/></symbol>
 <symbol id="vm-mini_bus" viewBox="0 0 52 32"><path fill="#3A9B6E" d="M8 23V14c0-3 3-6 7-6h22c4 0 7 3 7 6v9z"/><path fill="#D8EBF7" d="M12 11h10v5H11zM25 11h9v5h-9z"/><path fill="#24694A" d="M8 20h36v3H8z"/><circle fill="#242B3C" cx="15" cy="25" r="4.5"/><circle fill="#242B3C" cx="38" cy="25" r="4.5"/></symbol>
 <symbol id="vm-trailer" viewBox="0 0 52 32"><path fill="#46526E" d="M2 12l4-6h8v6h-4z"/><path fill="#D8EBF7" d="M7 8h5v4h-7z"/><path fill="#46526E" d="M2 12h12v11H2z"/><path fill="#46526E" d="M14 17h4v3h-4z"/><path fill="#2A3349" d="M18 6h32v17H18z"/><circle fill="#242B3C" cx="8" cy="25" r="4"/><circle fill="#242B3C" cx="32" cy="25" r="4"/><circle fill="#242B3C" cx="41" cy="25" r="4"/></symbol>
 </defs></svg>
@@ -515,9 +530,9 @@ body.lite .hero-stage{transform:none!important}
   <a class="brand" href="#top"><span class="brand-mark">S</span><span class="brand-name">SONKA</span></a>
   <div class="nav-links">
     <a href="#load">Move something</a><a href="#watch">Watch</a>
-    <a href="#fleet">The fleet</a><a href="/booking/">Book</a><a href="#drivers">Drive with us</a>
+    <a href="#fleet">The fleet</a><a href="#get">Get the app</a><a href="#drivers">Drive with us</a>
   </div>
-  <a href="#get" class="btn btn-gold btn-sm">Download app</a>
+  <a href="/booking/" class="btn btn-gold btn-sm">Book a driver</a>
 </nav>
 
 <main class="page" id="top">
@@ -525,23 +540,36 @@ body.lite .hero-stage{transform:none!important}
 <!-- 01 MARKET -->
 <section class="hero" id="market" data-stop="Market">
   <div class="hero-stage" id="stage">
-    <div class="slide on"><img src="flyers/assets/web/aboboyaa-loaded-lg.webp" alt="Aboboyaa loaded with cement and timber at a Kumasi market at golden hour" width="1600" height="1200" fetchpriority="high"></div>
-    <div class="slide"><img src="flyers/assets/web/foodstuffs-lg.webp" alt="Sacks of rice, yam and plantain at a Ghanaian market" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="flyers/assets/web/trailer-drinks-lg.webp" alt="Trailer carrying crates of drinks" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="flyers/assets/web/cement-lg.webp" alt="Cement bags being loaded for delivery" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="flyers/assets/web/wood-lg.webp" alt="Timber loaded for transport" loading="lazy" decoding="async"></div>
+    <div class="slide on"><img src="/flyers/assets/web/aboboyaa-loaded-lg.webp" alt="Aboboyaa loaded with cement and timber at a Kumasi market at golden hour" width="1600" height="1200" fetchpriority="high"></div>
+    <div class="slide"><img src="/flyers/assets/web/foodstuffs-lg.webp" alt="Sacks of rice, yam and plantain at a Ghanaian market" loading="lazy" decoding="async"></div>
+    <div class="slide"><img src="/flyers/assets/web/kia-appliances-lg.webp" alt="SONKA truck carrying a fridge, TV, washing machine and microwave" loading="lazy" decoding="async"></div>
+    <div class="slide"><img src="/flyers/assets/web/cement-lg.webp" alt="Cement bags being loaded for delivery" loading="lazy" decoding="async"></div>
+    <div class="slide"><img src="/flyers/assets/web/wood-lg.webp" alt="Timber loaded for transport" loading="lazy" decoding="async"></div>
   </div>
   <div class="hero-veil"></div>
   <div class="tilt-hint">↕ tilt your phone</div>
   <div class="hero-body wrap">
     <div class="eyebrow"><span class="pulse"></span> Ghana's cargo marketplace</div>
     <h1><span id="hHead">Whatever you're moving</span><span class="amber" id="hAmber">someone nearby can carry it.</span></h1>
+    <form class="hero-book" action="/booking/" method="get" role="search" aria-label="Find a cargo driver">
+      <label class="hb-label" for="hbPickup">Where are the goods?</label>
+      <div class="hb-row">
+        <input id="hbPickup" name="pickup" type="text" maxlength="80" placeholder="e.g. Kejetia Market, Kumasi" autocomplete="off" required>
+        <select name="vehicle" aria-label="Vehicle">
+          <option value="">Any vehicle</option>
+          <option value="aboboyaa">Aboboyaa</option>
+          <option value="motorcargo">Two Tyres</option>
+          <option value="medium_truck">Abosokia Macho</option>
+          <option value="mini_bus">Light vehicle</option>
+          <option value="kia_truck">Kia truck</option>
+          <option value="rhino_truck">Rhino truck</option>
+          <option value="trailer">Trailer</option>
+        </select>
+        <button class="btn btn-gold" type="submit">Find drivers</button>
+      </div>
+      <p class="hb-alt">Free, no app needed. Or <a href="/ai/">book with ChatGPT or Claude</a> · <a href="#get">get the app</a></p>
+    </form>
     <p class="hero-sub" id="hSub">Cement, foodstuffs, drinks, timber, furniture — find a cargo driver close to you, agree your own price, and watch them come.</p>
-    <div class="hero-cta">
-      <a href="#get" class="btn btn-gold">Download free</a>
-      <a href="/booking/" class="btn btn-ghost">Book in your browser</a>
-      <a href="#load" class="btn btn-ghost">What are you moving?</a>
-    </div>
     <div class="hero-foot">
       <div class="dots" id="dots" role="tablist" aria-label="Hero slides"></div>
       <span class="slide-cap" id="cap">Aboboyaa · Kwadaso market run</span>
@@ -570,7 +598,7 @@ body.lite .hero-stage{transform:none!important}
     <div class="match rise" data-d="3">
       <div class="match-visual">
         <span class="match-tag" id="mTag">Matched</span>
-        <img id="mImg" src="flyers/assets/web/aboboyaa-loaded-md.webp" alt="Cement and timber carried by an aboboyaa" class="on">
+        <img id="mImg" src="/flyers/assets/web/aboboyaa-loaded-md.webp" alt="Cement and timber carried by an aboboyaa" class="on">
       </div>
       <div class="match-info">
         <div class="searching" id="searching"><span class="spin"></span> Finding the right vehicle…</div>
@@ -584,7 +612,7 @@ body.lite .hero-stage{transform:none!important}
           <div class="negotiate"><span>🤝</span>
             <div><b>You set the price.</b> SONKA doesn't fix rates — you and the driver agree before the trip starts, the way it's always been done.</div>
           </div>
-          <a href="#get" class="btn btn-ink">Book this on SONKA</a>
+          <a href="/booking/" class="btn btn-ink" id="mBook">Book this on SONKA</a>
         </div>
       </div>
     </div>
@@ -598,11 +626,11 @@ body.lite .hero-stage{transform:none!important}
     <h2 class="rise">Five steps and your goods are moving.</h2>
     <div class="steps">
       <div class="step rise" data-d="1"><div class="step-n">01</div><h3>Open the map</h3>
-        <p>See available drivers near you in real time. Filter by truck, tricycle or cargo bike.</p></div>
+        <p>See available drivers near you in real time. Filter by vehicle: aboboyaa, Abosokia Macho, Kia truck and more.</p></div>
       <div class="step rise" data-d="2"><div class="step-n">02</div><h3>View driver profiles</h3>
         <p>Vehicle details, ratings, completed trips and availability — all before you book.</p></div>
       <div class="step rise" data-d="3"><div class="step-n">03</div><h3>Book instantly</h3>
-        <p>Enter pickup and dropoff, confirm, and the driver is notified immediately.</p></div>
+        <p>Enter pickup and drop-off, confirm, and the driver's phone rings at once with your request.</p></div>
       <div class="step rise" data-d="4"><div class="step-n">04</div><h3>Pay your way</h3>
         <p>Cash or MoMo, straight to the driver. Track the trip live until delivery.</p></div>
       <div class="step step-call rise" data-d="4"><div class="step-n">05</div><h3>Call your driver</h3>
@@ -611,12 +639,14 @@ body.lite .hero-stage{transform:none!important}
 
     <div class="live-note rise" data-d="2">
       <div class="live-note-txt">
-        <b>No app? Book in your browser.</b>
+        <b>No app? Book in your browser, or ask ChatGPT or Claude.</b>
         Find drivers near your goods and book one at sonka.tech/booking — no download needed.
+        Or ask ChatGPT or Claude to find and book a SONKA driver for you.
         The live map and trip tracking are in the SONKA app. Rather talk to someone? Message us and we'll find a driver for you.
       </div>
       <div class="live-note-cta">
         <a href="/booking/" class="btn btn-gold btn-sm">Book in your browser</a>
+        <a href="/ai/" class="btn btn-ink btn-sm">Book with ChatGPT or Claude</a>
         <a href="https://wa.me/233209557396" class="btn btn-ink btn-sm">💬 Book on WhatsApp</a>
         <a href="tel:+233209557396" class="btn btn-ink btn-sm">📞 020 955 7396</a>
       </div>
@@ -628,18 +658,29 @@ body.lite .hero-stage{transform:none!important}
 <section class="watch deferred" id="watch" data-stop="Watch">
   <div class="wrap">
     <div class="stop-label on-dark rise" style="justify-content:center">Stop 03 — Watch</div>
-    <h2 class="rise">See it in 60 seconds.</h2>
-    <p class="lede rise" data-d="1">The whole idea, explained faster than it takes to load a truck.</p>
+    <h2 class="rise">See the app in 3 minutes.</h2>
+    <p class="lede rise" data-d="1">A walk through SONKA: finding a driver, booking, chat and following the trip live.</p>
     <div class="vid-facade rise" data-d="2" id="vidFacade" role="button" tabindex="0" aria-label="Play SONKA introduction video">
-      <img src="flyers/assets/web/driver-portrait-lg.webp" alt="Illustration of a cargo driver with his truck" loading="lazy" decoding="async">
+      <img src="/flyers/assets/web/driver-portrait-lg.webp" alt="Illustration of a cargo driver with his truck" loading="lazy" decoding="async">
       <div class="play"><span>▶</span></div>
     </div>
     <h3 class="demo-h rise">Now watch a booking happen</h3>
-    <p class="demo-p rise">A real booking in the SONKA app, recorded on a phone, from choosing the driver to the trip.</p>
-    <video class="rise" controls preload="none" playsinline poster="flyers/assets/web/screen1.webp">
-      <source src="videos/booking-demo.mp4" type="video/mp4">
+    <p class="demo-p rise">A real booking in the SONKA app, recorded on two phones: the customer books, the driver gets it, the trip shows live. About a minute.</p>
+    <video class="rise" controls preload="none" playsinline poster="/flyers/assets/web/booking-demo-poster-c.webp" style="display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)">
+      <source src="/videos/booking-demo-2026-12c.mp4" type="video/mp4">
       Your browser cannot play this video.
     </video>
+    <h3 class="demo-h rise">Or just ask ChatGPT or Claude</h3>
+    <p class="demo-p rise">Type what you are moving, in English or Twi. SONKA finds drivers near your goods and books the one you choose, right in the chat. This is a real booking with SONKA's test drivers, the one OpenAI's reviewers watched before approving SONKA in ChatGPT.</p>
+    <div class="vid-facade rise" id="vidFacadeAi" role="button" tabindex="0" aria-label="Play: booking SONKA drivers in ChatGPT">
+      <img src="/flyers/assets/web/chatgpt-demo-poster.webp" alt="ChatGPT finding SONKA aboboyaa drivers near Kejetia market, Kumasi" loading="lazy" decoding="async">
+      <div class="play"><span>▶</span></div>
+    </div>
+    <div class="rise" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px">
+      <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b0e5522c0a08191a5eb756f1f2d21be" class="btn btn-gold btn-sm" target="_blank" rel="noopener">Book with ChatGPT</a>
+      <a href="https://claude.ai/directory/connectors/sonka" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Book with Claude</a>
+      <a href="/ai/" class="btn btn-ghost btn-sm">How it works</a>
+    </div>
   </div>
 </section>
 
@@ -651,15 +692,15 @@ body.lite .hero-stage{transform:none!important}
     <p class="lede rise" data-d="1">Not parcels. Not pizza. Sacks of maize from the farm, cement to the site, crates to the spot, timber from the sawmill. The real economy.</p>
     <div class="scenes">
       <article class="scene rise" data-d="1">
-        <img src="flyers/assets/web/foodstuffs-md.webp" alt="Rice, yam, plantain and produce at a Ghanaian market" loading="lazy" decoding="async">
+        <img src="/flyers/assets/web/foodstuffs-md.webp" alt="Rice, yam, plantain and produce at a Ghanaian market" loading="lazy" decoding="async">
         <div class="scene-cap"><h3>The farm &amp; market</h3><p>Rice · Yam · Plantain · Maize</p></div>
       </article>
       <article class="scene rise" data-d="2">
-        <img src="flyers/assets/web/appliances-md.webp" alt="Hardware and appliances ready for delivery in Ghana" loading="lazy" decoding="async">
+        <img src="/flyers/assets/web/appliances-md.webp" alt="Hardware and appliances ready for delivery in Ghana" loading="lazy" decoding="async">
         <div class="scene-cap"><h3>The hardware shop</h3><p>Roofing · Pipes · Appliances</p></div>
       </article>
       <article class="scene rise" data-d="3">
-        <img src="flyers/assets/web/cement-md.webp" alt="Cement bags stacked for building site delivery" loading="lazy" decoding="async">
+        <img src="/flyers/assets/web/cement-md.webp" alt="Cement bags stacked for building site delivery" loading="lazy" decoding="async">
         <div class="scene-cap"><h3>The building site</h3><p>Cement · Blocks · Timber</p></div>
       </article>
     </div>
@@ -671,12 +712,13 @@ body.lite .hero-stage{transform:none!important}
   <div class="wrap">
     <div class="stop-label on-dark rise">Stop 05 — The Fleet</div>
     <h2 class="rise">From a market run to a full container.</h2>
-    <p class="lede rise" data-d="1">Six vehicle types, one app, every region in Ghana. Whether it's a bag of rice across Tanoso or forty tonnes down to Tema, there's someone for the job.</p>
+    <p class="lede rise" data-d="1">Seven vehicle types, one app, every region in Ghana. Whether it's a bag of rice across Tanoso or forty tonnes down to Tema, there's someone for the job.</p>
     <div class="fleet-grid" id="fleetGrid"></div>
+    <p class="rise" style="font-size:.76rem;line-height:1.55;color:rgba(255,255,255,.55);margin:16px 0 0">Photos: aboboyaa by Nyantakyi and Abosokia Macho by Eyeson, both SONKA drivers. Two Tyres by <a href="https://commons.wikimedia.org/wiki/File:DEGAN_Gabin_(the_motorcyclist_).jpg" target="_blank" rel="noopener" style="color:inherit">DEGAN Gabin</a>, Kia truck by <a href="https://commons.wikimedia.org/wiki/File:JUSTICE_COFFIE_9.png" target="_blank" rel="noopener" style="color:inherit">Justice Coffie</a>, light vehicle by <a href="https://commons.wikimedia.org/wiki/File:A_loading_pickup.jpg" target="_blank" rel="noopener" style="color:inherit">Esthee2010</a>, Rhino truck by <a href="https://commons.wikimedia.org/wiki/File:Kia_Rhino,_Sokpoe_(P1090953).jpg" target="_blank" rel="noopener" style="color:inherit">Matti Blume</a> and trailer by <a href="https://commons.wikimedia.org/wiki/File:Long-vehicle-truck-ghana.jpg" target="_blank" rel="noopener" style="color:inherit">Fquasie</a>, from Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-SA 4.0</a>; cropped, with faces, number plates and phone numbers blurred. These edited photos are shared under the same licence.</p>
     <div class="counts rise" data-d="2">
       <div class="count"><div class="n" data-to="16">0</div><div class="l">Regions covered</div></div>
-      <div class="count"><div class="n" data-to="6">0</div><div class="l">Vehicle types</div></div>
-      <div class="count"><div class="n" data-txt="4.6★">0</div><div class="l">Avg driver rating</div></div>
+      <div class="count"><div class="n" data-to="7">0</div><div class="l">Vehicle types</div></div>
+      <div class="count"><div class="n" data-to="3">0</div><div class="l">Ways to book: app, web, AI</div></div>
       <div class="count"><div class="n" data-txt="GH₵0">0</div><div class="l">For customers</div></div>
     </div>
   </div>
@@ -699,11 +741,11 @@ body.lite .hero-stage{transform:none!important}
     <div class="rise" data-d="1">
       <div class="phone-stage">
         <div class="phone" id="phone"><div class="screen" id="screen">
-          <img src="flyers/assets/web/screen1.webp" alt="SONKA app — find drivers near you" class="on" loading="lazy" decoding="async">
-          <img src="flyers/assets/web/screen2.webp" alt="SONKA app — driver feed" loading="lazy" decoding="async">
-          <img src="flyers/assets/web/screen3.webp" alt="SONKA app — book a trip" loading="lazy" decoding="async">
-          <img src="flyers/assets/web/screen4.webp" alt="SONKA app — my trips" loading="lazy" decoding="async">
-          <img src="flyers/assets/web/screen5.webp" alt="SONKA app — profile" loading="lazy" decoding="async">
+          <img src="/flyers/assets/web/app-drivers.webp" alt="SONKA app — drivers near you, free now, with travel times" class="on" loading="lazy" decoding="async">
+          <img src="/flyers/assets/web/app-driver.webp" alt="SONKA app — a driver's profile with a photo of his Abosokia Macho" loading="lazy" decoding="async">
+          <img src="/flyers/assets/web/app-book.webp" alt="SONKA app — book a driver: pickup, delivery, price, notes" loading="lazy" decoding="async">
+          <img src="/flyers/assets/web/app-trip.webp" alt="SONKA app — live trip map with arrival time and distance" loading="lazy" decoding="async">
+          <img src="/flyers/assets/web/app-welcome.webp" alt="SONKA app — Ghana's cargo marketplace, all seven vehicle types" loading="lazy" decoding="async">
         </div></div>
       </div>
       <div class="phone-dots" id="phoneDots" role="tablist" aria-label="App screens"></div>
@@ -714,7 +756,7 @@ body.lite .hero-stage{transform:none!important}
 <!-- 08 DRIVERS -->
 <section class="drivers deferred" id="drivers" data-stop="The Drivers">
   <div class="drivers-bg" id="drvBg">
-    <img src="flyers/assets/web/driver-portrait-lg.webp" alt="Illustration of a cargo driver standing in front of his Kia truck" loading="lazy" decoding="async">
+    <img src="/flyers/assets/web/driver-portrait-lg.webp" alt="Illustration of a cargo driver standing in front of his Kia truck" loading="lazy" decoding="async">
   </div>
   <div class="wrap">
     <div class="stop-label on-dark rise">Stop 07 — The Drivers</div>
@@ -725,12 +767,16 @@ body.lite .hero-stage{transform:none!important}
         <div class="rise" data-d="2">
           <div class="benefit"><span class="bi">📍</span><div><h4>Get found by nearby customers</h4>
             <p>Your vehicle appears on the live map. Customers searching your area see you first.</p></div></div>
+          <div class="benefit"><span class="bi">🔔</span><div><h4>A booking ring you won't miss</h4>
+            <p>A new job rings loud and long, even with the phone on silent or the screen off, so you never lose a customer.</p></div></div>
+          <div class="benefit"><span class="bi">📸</span><div><h4>Show your vehicle</h4>
+            <p>Add photos of your vehicle. Customers, and ChatGPT and Claude when they book for people, see them when choosing a driver.</p></div></div>
           <div class="benefit"><span class="bi">💬</span><div><h4>In-app messaging</h4>
             <p>Customers message and book you directly through SONKA. No middleman.</p></div></div>
           <div class="benefit"><span class="bi">⭐</span><div><h4>Build your reputation</h4>
             <p>Collect ratings and post job updates on the community feed.</p></div></div>
           <div class="benefit"><span class="bi">💰</span><div><h4>Keep 100% of what you earn</h4>
-            <p>Flat monthly subscription only. You negotiate and receive payment directly. No commission per trip.</p></div></div>
+            <p>Start with 3 free rides, then one flat monthly fee. You agree the price and receive payment directly. No commission per trip.</p></div></div>
           <div class="levels">
             <span class="lvl">🥉 Bronze <em>0–100 trips</em></span>
             <span class="lvl">🥈 Silver <em>101–500</em></span>
@@ -743,20 +789,20 @@ body.lite .hero-stage{transform:none!important}
         <h3>Simple monthly subscription</h3>
         <p class="price-intro">One flat fee. No commission on any trip — every cedi you agree with the customer is yours.</p>
         <div class="price-row">
-          <span class="price-label"><span class="vm-pair"><svg class="vm" viewBox="0 0 52 32"><use href="#vm-aboboyaa"></use></svg><svg class="vm" viewBox="0 0 52 32"><use href="#vm-motorcargo"></use></svg></span><span class="pl-text">Lightweight<small>Aboboyaa · Motor Cargo</small></span></span>
+          <span class="price-label"><span class="vm-pair"><svg class="vm" viewBox="0 0 52 32"><use href="#vm-aboboyaa"></use></svg><svg class="vm" viewBox="0 0 52 32"><use href="#vm-motorcargo"></use></svg><svg class="vm" viewBox="0 0 52 32"><use href="#vm-medium_truck"></use></svg></span><span class="pl-text">Small loads<small>Aboboyaa · Two Tyres · Abosokia Macho</small></span></span>
           <span class="price-amount">GHS 15<small>/mo</small></span>
         </div>
         <div class="price-row">
-          <span class="price-label"><span class="vm-pair"><svg class="vm" viewBox="0 0 52 32"><use href="#vm-kia_truck"></use></svg><svg class="vm" viewBox="0 0 52 32"><use href="#vm-mini_bus"></use></svg></span><span class="pl-text">Light vehicles<small>Kia Truck · Mini Bus</small></span></span>
+          <span class="price-label"><span class="vm-pair"><svg class="vm" viewBox="0 0 52 32"><use href="#vm-mini_bus"></use></svg><svg class="vm" viewBox="0 0 52 32"><use href="#vm-kia_truck"></use></svg><svg class="vm" viewBox="0 0 52 32"><use href="#vm-rhino_truck"></use></svg></span><span class="pl-text">Trucks<small>Light vehicle · Kia truck · Rhino truck</small></span></span>
           <span class="price-amount">GHS 20<small>/mo</small></span>
         </div>
         <div class="price-row">
-          <span class="price-label"><span class="vm-pair"><svg class="vm" viewBox="0 0 52 32"><use href="#vm-rhino_truck"></use></svg><svg class="vm" viewBox="0 0 52 32"><use href="#vm-trailer"></use></svg></span><span class="pl-text">Heavy &amp; trailers<small>Rhino Truck · Trailer</small></span></span>
+          <span class="price-label"><span class="vm-pair"><svg class="vm" viewBox="0 0 52 32"><use href="#vm-trailer"></use></svg></span><span class="pl-text">Trailers<small>Containers · heavy loads</small></span></span>
           <span class="price-amount">GHS 25<small>/mo</small></span>
         </div>
         <p class="price-note">
-          Pay via MoMo to <strong>+233 538 214 744</strong> (Tele-Port Prime Ghana Ltd).<br>
-          Upload your screenshot in the app — confirmed within a few hours.
+          Your first 3 rides are free. Then pay with Mobile Money inside the app and you're live straight away,
+          with a receipt for every payment.
         </p>
         <a href="#get" class="btn btn-ink" style="width:100%;margin-top:18px">Subscribe &amp; go live</a>
       </div>
@@ -805,7 +851,7 @@ body.lite .hero-stage{transform:none!important}
   <div class="wrap arrived-in">
     <div class="twi rise">Yɛn kɔ! 🚛</div>
     <h2 class="rise" data-d="1">Your load is waiting. Let's move it.</h2>
-    <p class="lede rise" data-d="2">Free to download. Free for customers, always. Works on any Android phone.</p>
+    <p class="lede rise" data-d="2">Free to download. Free for customers, always. Works on any Android phone, iPhone coming soon. No app? <a href="/booking/" style="color:var(--gold-lit);text-decoration:underline">Book in your browser</a>.</p>
     <!-- Direct download first, and visually primary.
          The three stores each add a step: a listing page, sometimes an account,
          sometimes their own installer. This one is the APK itself, from SONKA.
@@ -855,9 +901,9 @@ body.lite .hero-stage{transform:none!important}
           <a href="#how">How it works</a><a href="#fleet">Vehicle types</a>
           <a href="/booking/">Book a driver</a><a href="#drivers">For drivers</a></div>
         <div class="f-col"><h4>Legal &amp; contact</h4>
-          <a href="terms-of-service.html">Terms of Service</a><a href="privacy-policy.html">Privacy Policy</a><a href="refund-policy.html">Refund Policy</a>
-          <a href="driver-agreement.html">Driver Agreement</a><a href="customer-agreement.html">Customer Agreement</a>
-          <a href="delete-account.html">Delete Account</a>
+          <a href="/terms-of-service.html">Terms of Service</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/refund-policy.html">Refund Policy</a>
+          <a href="/driver-agreement.html">Driver Agreement</a><a href="/customer-agreement.html">Customer Agreement</a>
+          <a href="/delete-account.html">Delete Account</a>
           <a href="https://wa.me/233209557396">💬 Contact us on WhatsApp</a>
           <a href="mailto:support@sonkagh.com">✉ support@sonkagh.com</a></div>
       </div>
@@ -871,8 +917,8 @@ body.lite .hero-stage{transform:none!important}
 </main>
 
 <div class="sticky" id="sticky">
-  <div class="lbl"><span>Free download</span>Move your goods today</div>
-  <a href="#get" class="btn btn-gold btn-sm">Get SONKA</a>
+  <div class="lbl"><span>No app needed</span>Book a driver now</div>
+  <a href="/booking/" class="btn btn-gold btn-sm">Book now</a>
 </div>
 
 <script>
@@ -889,20 +935,20 @@ const LITE = (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=4)
 if(LITE) document.body.classList.add('lite');
 const FX = !RM && !LITE;
 
-const W='flyers/assets/web/';
+const W='/flyers/assets/web/';
 const VEHICLES={
-  aboboyaa:{name:'Aboboyaa',img:W+'veh-aboboyaa.webp',cap:'Up to 500 kg',sub:'GHS 15',carries:'Market runs · sacks · small loads'},
-  motorcargo:{name:'Motor Cargo',img:W+'veh-motorcargo.webp',cap:'Up to 150 kg',sub:'GHS 15',carries:'Parcels · documents · quick drops'},
-  kia_truck:{name:'Kia Truck',img:W+'veh-kia_truck.webp',cap:'Up to 2 tonnes',sub:'GHS 20',carries:'Furniture · foodstuffs · appliances'},
-  mini_bus:{name:'Mini Bus',img:W+'veh-mini_bus.webp',cap:'Up to 1 tonne',sub:'GHS 20',carries:'Mixed goods · shop stock'},
-  rhino_truck:{name:'Rhino Truck',img:W+'veh-rhino_truck.webp',cap:'Up to 7 tonnes',sub:'GHS 25',carries:'Cement · blocks · timber'},
-  trailer:{name:'Trailer',img:W+'veh-trailer.webp',cap:'20–40 tonnes',sub:'GHS 25',carries:'Containers · distributor loads'}
+  aboboyaa:{name:'Aboboyaa',img:W+'fleet/veh-aboboyaa.webp',cap:'Up to 500 kg',sub:'GHS 15',carries:'Market runs · sacks · small loads'},
+  motorcargo:{name:'Two Tyres',img:W+'fleet/veh-motorcargo.webp',cap:'Up to 150 kg',sub:'GHS 15',carries:'Parcels · documents · quick drops'},
+  medium_truck:{name:'Abosokia Macho',img:W+'veh-medium_truck.webp',cap:'Up to 400 kg',sub:'GHS 15',carries:'Shop stock · furniture · mixed goods'},
+  kia_truck:{name:'Kia Truck',img:W+'fleet/veh-kia_truck.webp',cap:'Up to 2 tonnes',sub:'GHS 20',carries:'Furniture · foodstuffs · appliances'},
+  mini_bus:{name:'Light Vehicle',img:W+'fleet/veh-mini_bus.webp',cap:'Up to 1 tonne',sub:'GHS 20',carries:'Mixed goods · shop stock'},
+  rhino_truck:{name:'Rhino Truck',img:W+'fleet/veh-rhino_truck.webp',cap:'Up to 7 tonnes',sub:'GHS 20',carries:'Cement · blocks · timber'},
+  trailer:{name:'Trailer',img:W+'fleet/veh-trailer.webp',cap:'20–40 tonnes',sub:'GHS 25',carries:'Containers · distributor loads'}
 };
 const CARGO=[
  {nm:'Market run',sub:'Sacks & baskets',veh:'aboboyaa',sm:W+'aboboyaa-loaded-sm.webp',md:W+'aboboyaa-loaded-md.webp',why:'Perfect for market days — nips through traffic and drops right at your stall.'},
  {nm:'Foodstuffs',sub:'Yam · rice · maize',veh:'kia_truck',sm:W+'foodstuffs-sm.webp',md:W+'foodstuffs-md.webp',why:'Covered body keeps produce out of sun and rain on the way.'},
  {nm:'Cement',sub:'Blocks & bags',veh:'rhino_truck',sm:W+'cement-sm.webp',md:W+'cement-md.webp',why:'Built for heavy building materials over short and long hauls.'},
- {nm:'Drinks',sub:'Crates & cartons',veh:'trailer',sm:W+'trailer-drinks-sm.webp',md:W+'trailer-drinks-md.webp',why:'For distributor loads — moves hundreds of crates in one trip.'},
  {nm:'Appliances',sub:'Fridge · TV · sofa',veh:'kia_truck',sm:W+'kia-appliances-sm.webp',md:W+'kia-appliances-md.webp',why:'Enclosed and padded — the safe way to move delicate goods.'},
  {nm:'Timber',sub:'Planks & poles',veh:'rhino_truck',sm:W+'wood-sm.webp',md:W+'wood-md.webp',why:'Open bed with a long deck handles awkward, oversized lengths.'},
  {nm:'Hardware',sub:'Pipes & roofing',veh:'kia_truck',sm:W+'appliances-sm.webp',md:W+'appliances-md.webp',why:'Everyday builder loads from the hardware shop to your site.'},
@@ -911,7 +957,7 @@ const CARGO=[
 const SLIDES=[
  {head:"Whatever you're moving",amber:'someone nearby can carry it.',sub:'Cement, foodstuffs, drinks, timber, furniture — find a cargo driver close to you, agree your own price, and watch them come.',cap:'Aboboyaa · Kwadaso market run'},
  {head:'Sacks of maize from the farm',amber:'to your shop by evening.',sub:'Covered trucks that keep produce safe from sun and rain, driven by people who do this every single day.',cap:'Market · Foodstuffs run'},
- {head:'Four hundred crates',amber:'one trip, one price.',sub:'Distributor loads across regions. Agree a rate with the driver before wheels move — no surprises at the other end.',cap:'Trailer · Drinks distribution'},
+ {head:'Fridge, TV, washing machine',amber:'moved with care.',sub:'Covered trucks for appliances and furniture, from the shop to your door. Agree the price with the driver before you load.',cap:'Kia Truck · Appliances'},
  {head:'Cement to site',amber:'before the masons arrive.',sub:'Heavy building materials moved by drivers who know the back roads to your plot.',cap:'Rhino Truck · Building materials'},
  {head:'Timber, poles, awkward lengths',amber:'still a job for somebody.',sub:'The loads other apps refuse. On SONKA there is a vehicle and a driver for it.',cap:'Rhino Truck · Timber haul'}
 ];
@@ -975,7 +1021,13 @@ $('#tickRun').innerHTML=(()=>{const h=TICKS.map(([w,p,t])=>
 
 /* VIDEO FACADE */
 (function(){const f=$('#vidFacade');if(!f)return;
- function load(){f.innerHTML='<iframe src="https://www.youtube.com/embed/ldQ7QInvGco?autoplay=1" title="SONKA — Ghana\'s Cargo Marketplace" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';}
+ function load(){f.innerHTML='<iframe src="https://www.youtube.com/embed/HiEcIh7kMg4?autoplay=1" title="SONKA app walkthrough" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';}
+ f.addEventListener('click',load);
+ f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
+})();
+/* VIDEO FACADE: booking in ChatGPT (the video OpenAI's reviewers saw) */
+(function(){const f=$('#vidFacadeAi');if(!f)return;
+ function load(){f.innerHTML='<iframe src="https://www.youtube.com/embed/wCLKhKYndhU?autoplay=1" title="Booking SONKA drivers in ChatGPT" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';}
  f.addEventListener('click',load);
  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});
 })();
@@ -1002,7 +1054,7 @@ $('#tickRun').innerHTML=(()=>{const h=TICKS.map(([w,p,t])=>
   faces.forEach((f,n)=>f.classList.toggle('front',n===idx));
   if(Math.abs(target-angle)>.05)raf=requestAnimationFrame(render);else raf=null;}
  function kick(){if(!raf)raf=requestAnimationFrame(render);}
- function paint(n){const c=CARGO[n],v=VEHICLES[c.veh];
+ function paint(n){const c=CARGO[n],v=VEHICLES[c.veh];const mb=$('#mBook');if(mb)mb.href='/booking/?vehicle='+encodeURIComponent(c.veh);
   nm.textContent=v.name;why.textContent=c.why;capEl.textContent=v.cap.replace(/^Up to /,'');pr.textContent=v.carries;
   img.classList.remove('on');const pre=new Image();
   pre.onload=()=>{img.src=c.md;img.alt=c.nm+' carried by a '+v.name;img.classList.add('on');};
