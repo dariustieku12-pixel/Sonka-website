@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SONKA — Ghana's Cargo Marketplace App | Book Trucks &amp; Drivers Near You</title>
+<title>SONKA — Book Trucks, Aboboyaa &amp; Cargo Drivers in Ghana</title>
 <meta name="description" content="SONKA is Ghana's cargo marketplace app. Book trucks, aboboyaa and cargo drivers near you in real time. Available across all 16 regions of Ghana." />
 <meta name="keywords" content="cargo app Ghana, truck booking Ghana, delivery app Accra, logistics Ghana, move goods Ghana, cargo driver near me, truck hire Ghana, aboboyaa app, book a driver Ghana, SONKA app, transport goods Ghana" />
-<meta name="author" content="Tele-Port Prime Ghana Ltd" />
+<meta name="author" content="TELE-PORT PRIME GHANA LTD" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#0d1a33" />
 <link rel="canonical" href="https://sonka.tech/" />
@@ -36,7 +36,7 @@
 "description":"Ghana's cargo marketplace app connecting customers with nearby truck and tricycle cargo drivers in real time.",
 "applicationCategory":"TransportationApplication","operatingSystem":"Android",
 "offers":{"@type":"Offer","price":"0","priceCurrency":"GHS"},
-"author":{"@type":"Organization","name":"Tele-Port Prime Ghana Ltd","url":"https://sonka.tech/"},
+"author":{"@id":"https://sonka.tech/#company"},"publisher":{"@id":"https://sonka.tech/#company"},"screenshot":"https://sonka.tech/flyers/assets/web/app-drivers.webp",
 "countriesSupported":"GH","downloadUrl":"https://play.google.com/store/apps/details?id=com.teleportprime.sonka","installUrl":"https://play.google.com/store/apps/details?id=com.teleportprime.sonka"}
 </script>
 <!-- Who SONKA is, for search engines and AI search (5 Dec 2026): the name people
@@ -49,15 +49,127 @@
 "areaServed":{"@type":"Country","name":"Ghana"},
 "address":{"@type":"PostalAddress","addressLocality":"Kumasi","addressRegion":"Ashanti","addressCountry":"GH"},
 "contactPoint":{"@type":"ContactPoint","telephone":"+233209557396","contactType":"customer support","areaServed":"GH"},
-"parentOrganization":{"@type":"Organization","name":"TELE-PORT PRIME GHANA LTD"},
+"parentOrganization":{"@type":"Organization","@id":"https://sonka.tech/#company","name":"TELE-PORT PRIME GHANA LTD","legalName":"TELE-PORT PRIME GHANA LTD"},
 "sameAs":["https://play.google.com/store/apps/details?id=com.teleportprime.sonka","https://claude.ai/directory/connectors/sonka","https://chatgpt.com/plugins/plugin_asdk_app_6b0e5522c0a08191a5eb756f1f2d21be","https://www.tiktok.com/@sonkagh"]},
 {"@type":"WebSite","@id":"https://sonka.tech/#website","url":"https://sonka.tech/","name":"SONKA","alternateName":"SONKA cargo","publisher":{"@id":"https://sonka.tech/#org"}}
 ]}
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Fonts are served from sonka.tech itself (Google Fonts files, SIL Open Font
+     License, see /fonts/README.txt): no wait on two Google servers before the
+     page can paint. The rules are Google's own, latin + latin-ext only. -->
+<link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* DM Sans, latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/dmsans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* DM Sans, latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/dmsans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* DM Sans, latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/dmsans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* DM Sans, latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/dmsans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* DM Sans, latin-ext */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/dmsans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* DM Sans, latin */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/dmsans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Playfair Display, latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/playfair-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Playfair Display, latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/playfair-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Playfair Display, latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/playfair-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Playfair Display, latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/playfair-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Playfair Display, latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(/fonts/playfair-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Playfair Display, latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(/fonts/playfair-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
 <link rel="preload" as="image" href="/flyers/assets/web/aboboyaa-loaded-lg.webp">
 
 <style>
@@ -75,7 +187,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--navy-deep);
   line-height:1.65;overflow-x:hidden;font-size:var(--body)}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.08;letter-spacing:-.015em;font-weight:800}
@@ -378,7 +490,7 @@ section{position:relative}
 .benefit{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14)}
 .benefit:last-child{border-bottom:none}
 .benefit .bi{font-size:1.15rem;flex:none;width:26px}
-.benefit h4{color:#fff;font-size:1rem;font-weight:700;margin-bottom:2px}
+.benefit h3{color:#fff;font-size:1rem;font-weight:700;margin-bottom:2px;font-family:inherit;line-height:inherit;letter-spacing:inherit}
 .benefit p{color:rgba(255,255,255,.72);font-size:.89rem}
 .levels{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .lvl{padding:7px 14px;border-radius:100px;background:rgba(255,255,255,.1);
@@ -541,10 +653,10 @@ body.lite .hero-stage{transform:none!important}
 <section class="hero" id="market" data-stop="Market">
   <div class="hero-stage" id="stage">
     <div class="slide on"><img src="/flyers/assets/web/aboboyaa-loaded-lg.webp" alt="Aboboyaa loaded with cement and timber at a Kumasi market at golden hour" width="1600" height="1200" fetchpriority="high"></div>
-    <div class="slide"><img src="/flyers/assets/web/foodstuffs-lg.webp" alt="Sacks of rice, yam and plantain at a Ghanaian market" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/flyers/assets/web/kia-appliances-lg.webp" alt="SONKA truck carrying a fridge, TV, washing machine and microwave" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/flyers/assets/web/cement-lg.webp" alt="Cement bags being loaded for delivery" loading="lazy" decoding="async"></div>
-    <div class="slide"><img src="/flyers/assets/web/wood-lg.webp" alt="Timber loaded for transport" loading="lazy" decoding="async"></div>
+    <div class="slide"><img src="/flyers/assets/web/foodstuffs-lg.webp" width="1600" height="1200" alt="Sacks of rice, yam and plantain at a Ghanaian market" loading="lazy" decoding="async"></div>
+    <div class="slide"><img src="/flyers/assets/web/kia-appliances-lg.webp" width="1600" height="1200" alt="SONKA truck carrying a fridge, TV, washing machine and microwave" loading="lazy" decoding="async"></div>
+    <div class="slide"><img src="/flyers/assets/web/cement-lg.webp" width="1600" height="1200" alt="Cement bags being loaded for delivery" loading="lazy" decoding="async"></div>
+    <div class="slide"><img src="/flyers/assets/web/wood-lg.webp" width="1600" height="1200" alt="Timber loaded for transport" loading="lazy" decoding="async"></div>
   </div>
   <div class="hero-veil"></div>
   <div class="tilt-hint">↕ tilt your phone</div>
@@ -598,7 +710,7 @@ body.lite .hero-stage{transform:none!important}
     <div class="match rise" data-d="3">
       <div class="match-visual">
         <span class="match-tag" id="mTag">Matched</span>
-        <img id="mImg" src="/flyers/assets/web/aboboyaa-loaded-md.webp" alt="Cement and timber carried by an aboboyaa" class="on">
+        <img id="mImg" src="/flyers/assets/web/aboboyaa-loaded-md.webp" width="900" height="676" alt="Cement and timber carried by an aboboyaa" class="on">
       </div>
       <div class="match-info">
         <div class="searching" id="searching"><span class="spin"></span> Finding the right vehicle…</div>
@@ -661,7 +773,7 @@ body.lite .hero-stage{transform:none!important}
     <h2 class="rise">See the app in 3 minutes.</h2>
     <p class="lede rise" data-d="1">A walk through SONKA: finding a driver, booking, chat and following the trip live.</p>
     <div class="vid-facade rise" data-d="2" id="vidFacade" role="button" tabindex="0" aria-label="Play SONKA introduction video">
-      <img src="/flyers/assets/web/driver-portrait-lg.webp" alt="Illustration of a cargo driver with his truck" loading="lazy" decoding="async">
+      <img src="/flyers/assets/web/driver-portrait-lg.webp" width="1600" height="1200" alt="Illustration of a cargo driver with his truck" loading="lazy" decoding="async">
       <div class="play"><span>▶</span></div>
     </div>
     <h3 class="demo-h rise">Now watch a booking happen</h3>
@@ -673,7 +785,7 @@ body.lite .hero-stage{transform:none!important}
     <h3 class="demo-h rise">Or just ask ChatGPT or Claude</h3>
     <p class="demo-p rise">Type what you are moving, in English or Twi. SONKA finds drivers near your goods and books the one you choose, right in the chat. This is a real booking with SONKA's test drivers, the one OpenAI's reviewers watched before approving SONKA in ChatGPT.</p>
     <div class="vid-facade rise" id="vidFacadeAi" role="button" tabindex="0" aria-label="Play: booking SONKA drivers in ChatGPT">
-      <img src="/flyers/assets/web/chatgpt-demo-poster.webp" alt="ChatGPT finding SONKA aboboyaa drivers near Kejetia market, Kumasi" loading="lazy" decoding="async">
+      <img src="/flyers/assets/web/chatgpt-demo-poster.webp" width="1280" height="555" alt="ChatGPT finding SONKA aboboyaa drivers near Kejetia market, Kumasi" loading="lazy" decoding="async">
       <div class="play"><span>▶</span></div>
     </div>
     <div class="rise" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px">
@@ -692,15 +804,15 @@ body.lite .hero-stage{transform:none!important}
     <p class="lede rise" data-d="1">Not parcels. Not pizza. Sacks of maize from the farm, cement to the site, crates to the spot, timber from the sawmill. The real economy.</p>
     <div class="scenes">
       <article class="scene rise" data-d="1">
-        <img src="/flyers/assets/web/foodstuffs-md.webp" alt="Rice, yam, plantain and produce at a Ghanaian market" loading="lazy" decoding="async">
+        <img src="/flyers/assets/web/foodstuffs-md.webp" width="900" height="676" alt="Rice, yam, plantain and produce at a Ghanaian market" loading="lazy" decoding="async">
         <div class="scene-cap"><h3>The farm &amp; market</h3><p>Rice · Yam · Plantain · Maize</p></div>
       </article>
       <article class="scene rise" data-d="2">
-        <img src="/flyers/assets/web/appliances-md.webp" alt="Hardware and appliances ready for delivery in Ghana" loading="lazy" decoding="async">
+        <img src="/flyers/assets/web/appliances-md.webp" width="900" height="676" alt="Hardware and appliances ready for delivery in Ghana" loading="lazy" decoding="async">
         <div class="scene-cap"><h3>The hardware shop</h3><p>Roofing · Pipes · Appliances</p></div>
       </article>
       <article class="scene rise" data-d="3">
-        <img src="/flyers/assets/web/cement-md.webp" alt="Cement bags stacked for building site delivery" loading="lazy" decoding="async">
+        <img src="/flyers/assets/web/cement-md.webp" width="900" height="676" alt="Cement bags stacked for building site delivery" loading="lazy" decoding="async">
         <div class="scene-cap"><h3>The building site</h3><p>Cement · Blocks · Timber</p></div>
       </article>
     </div>
@@ -741,11 +853,11 @@ body.lite .hero-stage{transform:none!important}
     <div class="rise" data-d="1">
       <div class="phone-stage">
         <div class="phone" id="phone"><div class="screen" id="screen">
-          <img src="/flyers/assets/web/app-drivers.webp" alt="SONKA app — drivers near you, free now, with travel times" class="on" loading="lazy" decoding="async">
-          <img src="/flyers/assets/web/app-driver.webp" alt="SONKA app — a driver's profile with a photo of his Abosokia Macho" loading="lazy" decoding="async">
-          <img src="/flyers/assets/web/app-book.webp" alt="SONKA app — book a driver: pickup, delivery, price, notes" loading="lazy" decoding="async">
-          <img src="/flyers/assets/web/app-trip.webp" alt="SONKA app — live trip map with arrival time and distance" loading="lazy" decoding="async">
-          <img src="/flyers/assets/web/app-welcome.webp" alt="SONKA app — Ghana's cargo marketplace, all seven vehicle types" loading="lazy" decoding="async">
+          <img src="/flyers/assets/web/app-drivers.webp" width="560" height="1214" alt="SONKA app — drivers near you, free now, with travel times" class="on" loading="lazy" decoding="async">
+          <img src="/flyers/assets/web/app-driver.webp" width="560" height="1214" alt="SONKA app — a driver's profile with a photo of his Abosokia Macho" loading="lazy" decoding="async">
+          <img src="/flyers/assets/web/app-book.webp" width="560" height="1214" alt="SONKA app — book a driver: pickup, delivery, price, notes" loading="lazy" decoding="async">
+          <img src="/flyers/assets/web/app-trip.webp" width="560" height="1124" alt="SONKA app — live trip map with arrival time and distance" loading="lazy" decoding="async">
+          <img src="/flyers/assets/web/app-welcome.webp" width="560" height="1214" alt="SONKA app — Ghana's cargo marketplace, all seven vehicle types" loading="lazy" decoding="async">
         </div></div>
       </div>
       <div class="phone-dots" id="phoneDots" role="tablist" aria-label="App screens"></div>
@@ -756,7 +868,7 @@ body.lite .hero-stage{transform:none!important}
 <!-- 08 DRIVERS -->
 <section class="drivers deferred" id="drivers" data-stop="The Drivers">
   <div class="drivers-bg" id="drvBg">
-    <img src="/flyers/assets/web/driver-portrait-lg.webp" alt="Illustration of a cargo driver standing in front of his Kia truck" loading="lazy" decoding="async">
+    <img src="/flyers/assets/web/driver-portrait-lg.webp" width="1600" height="1200" alt="Illustration of a cargo driver standing in front of his Kia truck" loading="lazy" decoding="async">
   </div>
   <div class="wrap">
     <div class="stop-label on-dark rise">Stop 07 — The Drivers</div>
@@ -765,17 +877,17 @@ body.lite .hero-stage{transform:none!important}
         <h2 class="rise">Your truck is already working. Let it work more.</h2>
         <p class="lede rise" data-d="1">Drivers on SONKA get found by customers all day — no station fees, no middleman taking a cut of your fare.</p>
         <div class="rise" data-d="2">
-          <div class="benefit"><span class="bi">📍</span><div><h4>Get found by nearby customers</h4>
+          <div class="benefit"><span class="bi">📍</span><div><h3>Get found by nearby customers</h3>
             <p>Your vehicle appears on the live map. Customers searching your area see you first.</p></div></div>
-          <div class="benefit"><span class="bi">🔔</span><div><h4>A booking ring you won't miss</h4>
+          <div class="benefit"><span class="bi">🔔</span><div><h3>A booking ring you won't miss</h3>
             <p>A new job rings loud and long, even with the phone on silent or the screen off, so you never lose a customer.</p></div></div>
-          <div class="benefit"><span class="bi">📸</span><div><h4>Show your vehicle</h4>
+          <div class="benefit"><span class="bi">📸</span><div><h3>Show your vehicle</h3>
             <p>Add photos of your vehicle. Customers, and ChatGPT and Claude when they book for people, see them when choosing a driver.</p></div></div>
-          <div class="benefit"><span class="bi">💬</span><div><h4>In-app messaging</h4>
+          <div class="benefit"><span class="bi">💬</span><div><h3>In-app messaging</h3>
             <p>Customers message and book you directly through SONKA. No middleman.</p></div></div>
-          <div class="benefit"><span class="bi">⭐</span><div><h4>Build your reputation</h4>
+          <div class="benefit"><span class="bi">⭐</span><div><h3>Build your reputation</h3>
             <p>Collect ratings and post job updates on the community feed.</p></div></div>
-          <div class="benefit"><span class="bi">💰</span><div><h4>Keep 100% of what you earn</h4>
+          <div class="benefit"><span class="bi">💰</span><div><h3>Keep 100% of what you earn</h3>
             <p>Start with 3 free rides, then one flat monthly fee. You agree the price and receive payment directly. No commission per trip.</p></div></div>
           <div class="levels">
             <span class="lvl">🥉 Bronze <em>0–100 trips</em></span>
@@ -852,25 +964,9 @@ body.lite .hero-stage{transform:none!important}
     <div class="twi rise">Yɛn kɔ! 🚛</div>
     <h2 class="rise" data-d="1">Your load is waiting. Let's move it.</h2>
     <p class="lede rise" data-d="2">Free to download. Free for customers, always. Works on any Android phone, iPhone coming soon. No app? <a href="/booking/" style="color:var(--gold-lit);text-decoration:underline">Book in your browser</a>.</p>
-    <!-- Direct download first, and visually primary.
-         The three stores each add a step: a listing page, sometimes an account,
-         sometimes their own installer. This one is the APK itself, from SONKA.
-
-         The URL uses GitHub's /releases/latest/download/ form, which always
-         resolves to the newest release as long as the asset keeps the same
-         filename. That is the point: this link never needs editing again, and a
-         download link that needs remembering is a download link that goes
-         stale. The previous one pointed at an EAS build artifact, which EAS
-         prunes — it would have died silently. -->
-    <!-- Google Play leads from 2 Sep 2026, the day SONKA went live there after
-         114 days blocked.
-
-         It takes the primary slot from the direct APK for one reason that
-         matters more than preference: Play is the only route that does not make
-         Android warn the user. Every other option here ends with a screen
-         saying the file may be harmful, and a first-time user reads that as
-         "this app is unsafe" and stops. The direct download stays, because a
-         phone without Play services still needs it. -->
+    <!-- Google Play first: it is the only route Android does not warn about.
+         The direct APK uses /releases/latest/download/, so it never needs
+         editing (checked weekly by .github/workflows/links.yml). -->
     <div class="stores rise" data-d="3">
       <a class="store store-primary" href="https://play.google.com/store/apps/details?id=com.teleportprime.sonka" target="_blank" rel="noopener">▶ <b>Get it on Google Play</b></a>
       <a class="store" href="https://www.palmplaystore.com/detail/com.teleportprime.sonka?country=GH" target="_blank" rel="noopener">🌴 <b>PalmStore</b></a>
