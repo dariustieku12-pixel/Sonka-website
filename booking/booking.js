@@ -478,7 +478,7 @@
     if (step === 'review') renderReview();
     if (step === 'job' || step === 'mine') startPolling(); else stopPolling();
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
-    var h = $('#step-' + step + ' h1');
+    var h = $('#step-' + step + ' h1, #step-' + step + ' h2');
     if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
   }
 
