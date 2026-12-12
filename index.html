@@ -31,27 +31,15 @@
 <meta name="twitter:description" content="Book trucks, aboboyaa and cargo drivers near you in real time." />
 <meta name="twitter:image" content="https://sonka.tech/flyers/assets/web/og-cover.jpg" />
 
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"SONKA",
-"description":"Ghana's cargo marketplace app connecting customers with nearby truck and tricycle cargo drivers in real time.",
-"applicationCategory":"TransportationApplication","operatingSystem":"Android",
-"offers":{"@type":"Offer","price":"0","priceCurrency":"GHS"},
-"author":{"@id":"https://sonka.tech/#company"},"publisher":{"@id":"https://sonka.tech/#company"},"screenshot":"https://sonka.tech/flyers/assets/web/app-drivers.webp",
-"countriesSupported":"GH","downloadUrl":"https://play.google.com/store/apps/details?id=com.teleportprime.sonka","installUrl":"https://play.google.com/store/apps/details?id=com.teleportprime.sonka"}
-</script>
-<!-- Who SONKA is, for search engines and AI search (5 Dec 2026): the name people
-     search ("SONKA cargo"), where it works, and its official listings elsewhere. -->
+<!-- Who SONKA is, for search engines and AI search (12 Dec 2026): one graph. The company
+     (TELE-PORT PRIME GHANA LTD) owns the SONKA brand, this website and the app; the brand's
+     official listings are in sameAs. Play lists the app under Business. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://sonka.tech/#org","name":"SONKA","alternateName":["SONKA cargo","SONKA Ghana"],
-"url":"https://sonka.tech/","logo":"https://sonka.tech/icon.png",
-"description":"SONKA is Ghana's cargo marketplace: people book nearby cargo drivers (aboboyaa, Abosokia Macho, light vehicles, Kia and Rhino trucks, trailers) in Kumasi, Accra, Tema and other towns, in the SONKA app, on sonka.tech/booking, or through ChatGPT and Claude.",
-"areaServed":{"@type":"Country","name":"Ghana"},
-"address":{"@type":"PostalAddress","addressLocality":"Kumasi","addressRegion":"Ashanti","addressCountry":"GH"},
-"contactPoint":{"@type":"ContactPoint","telephone":"+233209557396","contactType":"customer support","areaServed":"GH"},
-"parentOrganization":{"@type":"Organization","@id":"https://sonka.tech/#company","name":"TELE-PORT PRIME GHANA LTD","legalName":"TELE-PORT PRIME GHANA LTD"},
-"sameAs":["https://play.google.com/store/apps/details?id=com.teleportprime.sonka","https://claude.ai/directory/connectors/sonka","https://chatgpt.com/plugins/plugin_asdk_app_6b0e5522c0a08191a5eb756f1f2d21be","https://www.tiktok.com/@sonkagh"]},
-{"@type":"WebSite","@id":"https://sonka.tech/#website","url":"https://sonka.tech/","name":"SONKA","alternateName":"SONKA cargo","publisher":{"@id":"https://sonka.tech/#org"}}
+{"@type":"Organization","@id":"https://sonka.tech/#company","name":"TELE-PORT PRIME GHANA LTD","legalName":"TELE-PORT PRIME GHANA LTD","identifier":{"@type":"PropertyValue","propertyID":"Ghana company registration number","value":"CS014610126"},"address":{"@type":"PostalAddress","addressLocality":"Kumasi","addressRegion":"Ashanti","addressCountry":"GH"},"brand":{"@id":"https://sonka.tech/#org"}},
+{"@type":"Organization","@id":"https://sonka.tech/#org","name":"SONKA","alternateName":["SONKA cargo","SONKA Ghana"],"url":"https://sonka.tech/","logo":{"@type":"ImageObject","url":"https://sonka.tech/icon.png","width":512,"height":512},"description":"SONKA is Ghana's cargo marketplace: people book nearby cargo drivers (Two Tyres motorbikes, aboboyaa, Abosokia Macho, light vehicles, Kia and Rhino trucks, trailers) in Kumasi, Accra, Tema and other towns, in the SONKA app, on sonka.tech/booking, or through ChatGPT and Claude.","areaServed":{"@type":"Country","name":"Ghana"},"address":{"@type":"PostalAddress","addressLocality":"Kumasi","addressRegion":"Ashanti","addressCountry":"GH"},"contactPoint":[{"@type":"ContactPoint","name":"WhatsApp","telephone":"+233209557396","contactType":"customer support","areaServed":"GH"},{"@type":"ContactPoint","name":"Calls","telephone":"+233538214744","contactType":"customer support","areaServed":"GH"}],"parentOrganization":{"@id":"https://sonka.tech/#company"},"sameAs":["https://play.google.com/store/apps/details?id=com.teleportprime.sonka","https://claude.ai/directory/connectors/sonka","https://chatgpt.com/plugins/plugin_asdk_app_6b0e5522c0a08191a5eb756f1f2d21be","https://www.tiktok.com/@sonkagh"]},
+{"@type":"WebSite","@id":"https://sonka.tech/#website","url":"https://sonka.tech/","name":"SONKA","alternateName":"SONKA cargo","inLanguage":"en","publisher":{"@id":"https://sonka.tech/#org"}},
+{"@type":"MobileApplication","@id":"https://sonka.tech/#app","name":"SONKA","url":"https://sonka.tech/app/","description":"Ghana's cargo marketplace app connecting customers with nearby truck and tricycle cargo drivers in real time.","applicationCategory":"BusinessApplication","operatingSystem":"Android","offers":{"@type":"Offer","price":"0","priceCurrency":"GHS"},"author":{"@id":"https://sonka.tech/#company"},"publisher":{"@id":"https://sonka.tech/#company"},"screenshot":"https://sonka.tech/flyers/assets/web/app-drivers.webp","countriesSupported":"GH","downloadUrl":"https://play.google.com/store/apps/details?id=com.teleportprime.sonka","installUrl":"https://play.google.com/store/apps/details?id=com.teleportprime.sonka"}
 ]}
 </script>
 
@@ -205,6 +193,8 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.08;letter-sp
   transition:background .4s var(--e),box-shadow .4s var(--e)}
 .nav.stuck{background:rgba(13,26,51,.94);box-shadow:0 1px 0 rgba(245,168,0,.2)}
 @supports(backdrop-filter:blur(1px)){.nav.stuck{background:rgba(13,26,51,.86);backdrop-filter:blur(14px)}}
+/* Desktop: the menu starts after the left rail, so the rail's label never covers the logo. */
+@media(min-width:1080px){.nav{left:var(--rail-w)}}
 .brand{display:flex;align-items:center;gap:10px;color:#fff}
 .brand-mark{width:34px;height:34px;border-radius:9px;flex:none;
   background:linear-gradient(135deg,var(--gold),#C77F00);display:grid;place-items:center;
@@ -280,10 +270,11 @@ section{position:relative}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .hero-foot{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:36px;padding-top:22px;
   border-top:1px solid rgba(255,255,255,.18)}
-.dots{display:flex;gap:8px}
-.dots button{width:28px;height:4px;border-radius:2px;background:rgba(255,255,255,.34);
-  transition:all .45s var(--e)}
-.dots button[aria-current="true"]{background:var(--gold);width:46px}
+/* Each dot is a 24 px tall tap target; only the middle 4 px is painted. */
+.dots{display:flex;gap:8px;margin:-10px 0}
+.dots button{width:28px;height:24px;padding:10px 0;border-radius:2px/12px;
+  background:rgba(255,255,255,.34) content-box;transition:all .45s var(--e)}
+.dots button[aria-current="true"]{background-color:var(--gold);width:46px}
 .slide-cap{color:rgba(255,255,255,.7);font-size:.82rem;font-weight:500}
 .tilt-hint{position:absolute;right:var(--pad);bottom:calc(clamp(40px,7vh,78px) + 4px);z-index:3;
   color:rgba(255,255,255,.55);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;display:none}
@@ -472,9 +463,11 @@ section{position:relative}
 .screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#000}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--e)}
 .screen img.on{opacity:1}
-.phone-dots{display:flex;gap:7px;justify-content:center;margin-top:20px}
-.phone-dots button{width:8px;height:8px;border-radius:50%;background:rgba(27,42,74,.26);transition:all .4s var(--e)}
-.phone-dots button[aria-current="true"]{background:#C77F00;width:24px;border-radius:100px}
+/* 24 x 24 px tap targets; only the middle 8 px dot is painted. */
+.phone-dots{display:flex;gap:0;justify-content:center;margin-top:12px}
+.phone-dots button{width:24px;height:24px;padding:8px;border-radius:12px;
+  background:rgba(27,42,74,.26) content-box;transition:all .4s var(--e)}
+.phone-dots button[aria-current="true"]{background-color:#C77F00;width:40px}
 
 /* ═══ DRIVERS ═══ */
 .drivers{position:relative;padding:clamp(78px,12vh,140px) 0;overflow:hidden;background:var(--navy-ink)}
@@ -577,6 +570,7 @@ footer{margin-top:clamp(64px,9vh,110px);border-top:1px solid rgba(255,255,255,.1
 .f-base{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
   display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
   color:rgba(255,255,255,.58);font-size:.82rem}
+.f-base a{padding:4px 0}
 
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:88;
   padding:11px var(--pad) calc(11px + env(safe-area-inset-bottom));
@@ -888,7 +882,7 @@ body.lite .hero-stage{transform:none!important}
           <div class="benefit"><span class="bi">⭐</span><div><h3>Build your reputation</h3>
             <p>Collect ratings and post job updates on the community feed.</p></div></div>
           <div class="benefit"><span class="bi">💰</span><div><h3>Keep 100% of what you earn</h3>
-            <p>Start with 3 free rides, then one flat monthly fee. You agree the price and receive payment directly. No commission per trip.</p></div></div>
+            <p>Start with 3 free rides, then a flat monthly fee for your vehicle type. You agree the price and receive payment directly. No commission per trip.</p></div></div>
           <div class="levels">
             <span class="lvl">🥉 Bronze <em>0–100 trips</em></span>
             <span class="lvl">🥈 Silver <em>101–500</em></span>
@@ -945,7 +939,7 @@ body.lite .hero-stage{transform:none!important}
       </div>
       <div class="voice rise" data-d="2">
         <h3 class="v-h">💰 The price stays between you two</h3>
-        <p>SONKA takes no cut of your fare. Drivers pay a flat monthly fee and keep everything they agree with the customer — the way the trade has always worked.</p>
+        <p>SONKA takes no cut of your fare. Drivers pay a flat monthly fee for their vehicle type and keep everything they agree with the customer — the way the trade has always worked.</p>
       </div>
       <div class="voice rise" data-d="3">
         <h3 class="v-h">📍 You stop calling to ask "where are you?"</h3>

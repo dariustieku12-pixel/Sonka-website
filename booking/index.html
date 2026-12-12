@@ -6,13 +6,21 @@
   <!-- Only this page's own files, SONKA's API and SONKA's vehicle photos. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://res.cloudinary.com; connect-src https://api.sonkagh.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'" />
   <meta name="referrer" content="no-referrer" />
-  <title>Book a cargo driver · SONKA</title>
-  <meta name="description" content="Book a SONKA cargo driver in Ghana from your browser: aboboyaa, Abosokia Macho, light vehicles, Kia and Rhino trucks and trailers. No app needed." />
+  <title>Book a Cargo Driver in Ghana, No App Needed — SONKA</title>
+  <meta name="description" content="Book a SONKA cargo driver in Ghana from your browser: Two Tyres, aboboyaa, Abosokia Macho, light vehicles, Kia and Rhino trucks and trailers. No app needed." />
   <link rel="canonical" href="https://sonka.tech/booking/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SONKA" />
+  <meta property="og:title" content="Book a Cargo Driver in Ghana, No App Needed — SONKA" />
+  <meta property="og:description" content="Book a SONKA cargo driver in Ghana from your browser: Two Tyres, aboboyaa, Abosokia Macho, light vehicles, Kia and Rhino trucks and trailers. No app needed." />
+  <meta property="og:url" content="https://sonka.tech/booking/" />
+  <meta property="og:image" content="https://sonka.tech/flyers/assets/web/og-cover.jpg" />
+  <meta property="og:image:alt" content="An aboboyaa loaded with cement and timber at a Kumasi market" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#1B2A4A" />
   <link rel="icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="booking.css" />
-  <script src="booking.js" defer></script>
+  <link rel="stylesheet" href="booking.css?v=20261212" />
+  <script src="booking.js?v=20261212" defer></script>
 <script src="/js/visit.js" defer></script></head>
 <body>
   <header class="top">
@@ -48,7 +56,7 @@
     <!-- 2. Choose drivers -->
     <section id="step-results" class="step" hidden>
       <button type="button" class="back" data-go="find">← Change place or vehicle</button>
-      <h1 tabindex="-1">Drivers near your goods</h1>
+      <h2 tabindex="-1">Drivers near your goods</h2>
       <p id="results-found" class="small muted"></p>
       <p class="hint">Choose up to 3. Each has 5 minutes to accept; if more than one accepts, you choose one.</p>
       <ul id="drivers" class="drivers"></ul>
@@ -58,7 +66,7 @@
     <!-- 3. The job -->
     <section id="step-details" class="step" hidden>
       <button type="button" class="back" data-go="results">← Back to drivers</button>
-      <h1 tabindex="-1">Your job</h1>
+      <h2 tabindex="-1">Your job</h2>
       <form id="details-form" class="card" novalidate>
         <label for="landmark">Pickup spot <span class="opt">(optional)</span></label>
         <input id="landmark" type="text" maxlength="40" placeholder="e.g. opposite the blue gate" />
@@ -86,7 +94,7 @@
     <!-- 4. Check and send -->
     <section id="step-review" class="step" hidden>
       <button type="button" class="back" data-go="details">← Change details</button>
-      <h1 tabindex="-1">Check and send</h1>
+      <h2 tabindex="-1">Check and send</h2>
       <dl id="summary" class="card summary"></dl>
       <div id="signin-box" class="card" hidden>
         <p><strong>Sign in with your phone number to send.</strong> SONKA texts you a code on its sign-in page. Your SONKA app stays signed in.</p>
@@ -102,7 +110,7 @@
 
     <!-- 5. The request -->
     <section id="step-job" class="step" hidden>
-      <h1 tabindex="-1">Your request</h1>
+      <h2 tabindex="-1">Your request</h2>
       <div id="job" aria-live="polite"></div>
       <p class="small muted">SONKA also texts you when your driver accepts, arrives and delivers. For live tracking and free chat with your driver, get the app: <a href="/app/">sonka.tech/app</a></p>
       <button type="button" class="btn ghost" data-go="find">Book another driver</button>
@@ -111,7 +119,7 @@
     <!-- My bookings -->
     <section id="step-mine" class="step" hidden>
       <button type="button" class="back" data-go="find">← Book a driver</button>
-      <h1 tabindex="-1">My bookings</h1>
+      <h2 tabindex="-1">My bookings</h2>
       <div id="mine" aria-live="polite"></div>
     </section>
   </main>
