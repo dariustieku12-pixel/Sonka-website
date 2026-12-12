@@ -1,0 +1,29 @@
+# SONKA
+
+> SONKA is Ghana's cargo marketplace. People who need goods moved find nearby cargo drivers (aboboyaa or motor king, Abosokia Macho, light vehicles, Kia and Rhino trucks, trailers) and book one in the SONKA app, on the website, or from ChatGPT or Claude. SONKA works across Ghana, with drivers in Kumasi, Accra, Tema and other towns.
+
+- SONKA moves any goods, from one parcel to a full container, including house and office moves. Each driver decides what he accepts.
+- The price is agreed between the customer and the driver. SONKA does not set prices and takes no payment for the trip.
+- A customer can send a request to up to 3 drivers. Each has 5 minutes to accept, and the customer chooses one.
+- A driver's phone number is shared only with a customer whose booking he has accepted. Exact locations and number plates are never shown.
+- Free for customers. Bookings can be made in English or Twi.
+- SONKA is a product of TELE-PORT PRIME GHANA LTD, Kumasi, Ghana.
+
+## Book a driver
+
+- [Book in the browser](https://sonka.tech/booking/): no app needed; sign in with a phone number and SMS code
+- [Book from ChatGPT or Claude](https://sonka.tech/ai/): SONKA is in both directories; other assistants can add the MCP server https://api.sonkagh.com/mcp
+- [Get the SONKA app](https://sonka.tech/app): adds live tracking on a map and free chat and calls with the driver
+- [SONKA on Google Play](https://play.google.com/store/apps/details?id=com.teleportprime.sonka)
+
+## About
+
+- [Home page](https://sonka.tech/): how booking works, vehicle types, and information for drivers
+- [Privacy policy](https://sonka.tech/privacy-policy.html)
+- [Terms of service](https://sonka.tech/terms-of-service.html)
+- [Refund policy](https://sonka.tech/refund-policy.html)
+
+## Support
+
+- WhatsApp: 020 955 7396 (+233 20 955 7396)
+- Calls: 053 821 4744 (+233 53 821 4744)
