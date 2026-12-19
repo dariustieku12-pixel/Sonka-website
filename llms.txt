@@ -16,6 +16,10 @@
 - [Get the SONKA app](https://sonka.tech/app/): adds live tracking on a map and free chat and calls with the driver
 - [SONKA on Google Play](https://play.google.com/store/apps/details?id=com.teleportprime.sonka)
 
+## Guides
+
+- [Moving house in Accra](https://sonka.tech/moving-house-accra/): which vehicle for a room, a flat or a house; how to book; loading by agreement with the driver
+
 ## About
 
 - [Home page](https://sonka.tech/): how booking works, vehicle types, and information for drivers
