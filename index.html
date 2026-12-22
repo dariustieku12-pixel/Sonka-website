@@ -826,10 +826,10 @@ body.lite .hero-stage{transform:none!important}
     <div class="fleet-grid" id="fleetGrid"></div>
     <p class="rise" style="font-size:.76rem;line-height:1.55;color:rgba(255,255,255,.55);margin:16px 0 0">Photos: aboboyaa by Nyantakyi and Abosokia Macho by Eyeson, both SONKA drivers. Two Tyres by <a href="https://commons.wikimedia.org/wiki/File:DEGAN_Gabin_(the_motorcyclist_).jpg" target="_blank" rel="noopener" style="color:inherit">DEGAN Gabin</a>, Kia truck by <a href="https://commons.wikimedia.org/wiki/File:JUSTICE_COFFIE_9.png" target="_blank" rel="noopener" style="color:inherit">Justice Coffie</a>, light vehicle by <a href="https://commons.wikimedia.org/wiki/File:A_loading_pickup.jpg" target="_blank" rel="noopener" style="color:inherit">Esthee2010</a>, Rhino truck by <a href="https://commons.wikimedia.org/wiki/File:Kia_Rhino,_Sokpoe_(P1090953).jpg" target="_blank" rel="noopener" style="color:inherit">Matti Blume</a> and trailer by <a href="https://commons.wikimedia.org/wiki/File:Long-vehicle-truck-ghana.jpg" target="_blank" rel="noopener" style="color:inherit">Fquasie</a>, from Wikimedia Commons under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-SA 4.0</a>; cropped, with faces, number plates and phone numbers blurred. These edited photos are shared under the same licence.</p>
     <div class="counts rise" data-d="2">
-      <div class="count"><div class="n" data-to="16">0</div><div class="l">Regions covered</div></div>
-      <div class="count"><div class="n" data-to="7">0</div><div class="l">Vehicle types</div></div>
-      <div class="count"><div class="n" data-to="3">0</div><div class="l">Ways to book: app, web, AI</div></div>
-      <div class="count"><div class="n" data-txt="GH₵0">0</div><div class="l">For customers</div></div>
+      <div class="count"><div class="n" data-to="16">16</div><div class="l">Regions covered</div></div>
+      <div class="count"><div class="n" data-to="7">7</div><div class="l">Vehicle types</div></div>
+      <div class="count"><div class="n" data-to="3">3</div><div class="l">Ways to book: app, web, AI</div></div>
+      <div class="count"><div class="n" data-txt="GH₵0">GH₵0</div><div class="l">For customers</div></div>
     </div>
   </div>
 </section>
@@ -1208,7 +1208,7 @@ $('#tickRun').innerHTML=(()=>{const h=TICKS.map(([w,p])=>
 (function(){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
   const el=e.target,to=+el.dataset.to,txt=el.dataset.txt,suf=el.dataset.suf||'';io.unobserve(el);
   if(txt){el.textContent=txt;return;}if(RM){el.textContent=to+suf;return;}
-  let cur=0;const stp=Math.max(1,Math.ceil(to/32));
+  let cur=0;const stp=Math.max(1,Math.ceil(to/32));el.textContent='0'+suf;
   const t=setInterval(()=>{cur+=stp;if(cur>=to){cur=to;clearInterval(t);}el.textContent=cur+suf;},34);});},
   {threshold:.5});
  $$('.count .n').forEach(el=>io.observe(el));})();
