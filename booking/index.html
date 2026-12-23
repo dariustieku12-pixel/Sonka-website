@@ -19,9 +19,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#1B2A4A" />
   <link rel="icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="booking.css?v=20261212" />
-  <script src="booking.js?v=20261212" defer></script>
-<script src="/js/visit.js" defer></script></head>
+  <link rel="stylesheet" href="booking.css?v=20261223" />
+  <!-- visit.js first: booking.js clears ?utm_source= from the address. -->
+  <script src="/js/visit.js?v=20261223" defer></script>
+  <script src="booking.js?v=20261223" defer></script></head>
 <body>
   <header class="top">
     <a class="logo" href="/">SON<span>KA</span></a>
@@ -97,15 +98,14 @@
       <h2 tabindex="-1">Check and send</h2>
       <dl id="summary" class="card summary"></dl>
       <div id="signin-box" class="card" hidden>
-        <p><strong>Sign in with your phone number to send.</strong> SONKA texts you a code on its sign-in page. Your SONKA app stays signed in.</p>
-        <label class="check"><input type="checkbox" id="remember" checked /> Keep me signed in on this device</label>
+        <p><strong>Last step: confirm your phone number.</strong> SONKA texts you a code, so the driver knows you are real. No password, no app. If you have the SONKA app, it stays signed in.</p>
+        <label class="check"><input type="checkbox" id="remember" checked /> Remember me on this device</label>
         <p class="hint">Using a shared computer? Untick this.</p>
-        <button type="button" class="btn" id="signin">Sign in and continue</button>
+        <button type="button" class="btn" id="signin">Confirm my number</button>
       </div>
-      <div id="send-box" hidden>
-        <p class="hint">Your request reaches the drivers at once and they may set off, so send it only when you are ready.</p>
-        <button type="button" class="btn" id="send">Send request</button>
-      </div>
+      <p id="send-hint" class="hint" hidden>Your request reaches the drivers at once and they may set off, so send it only when you are ready.</p>
+      <!-- Always in view: people came back from the SMS code and thought it was already sent. -->
+      <div id="send-box" class="sticky" hidden><button type="button" class="btn" id="send">Send request</button></div>
     </section>
 
     <!-- 5. The request -->
@@ -125,7 +125,7 @@
   </main>
 
   <footer class="foot">
-    <p>Help: WhatsApp <strong>020 955 7396</strong> · calls <strong>053 821 4744</strong></p>
+    <p>Prefer to talk? <a href="https://wa.me/233209557396?text=Hello%20SONKA%2C%20please%20help%20me%20find%20a%20driver." target="_blank" rel="noopener">WhatsApp <strong>020 955 7396</strong></a> · <a href="tel:+233538214744">call <strong>053 821 4744</strong></a></p>
     <p><a href="/terms-of-service.html">Terms</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/ai/">Book with ChatGPT or Claude</a> · <a href="/">sonka.tech</a></p>
     <p>TELE-PORT PRIME GHANA LTD, Kumasi, Ghana</p>
   </footer>

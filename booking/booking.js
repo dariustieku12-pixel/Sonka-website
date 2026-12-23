@@ -112,6 +112,22 @@
     if (names.length <= 1) return names.join('');
     return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
   }
+  // SONKA's WhatsApp, with her job already typed. When a search or a request
+  // fails, a person can still find her a driver (23 Dec 2026: this page had no
+  // tappable way to reach one, and unanswered requests simply ended here).
+  var WHATSAPP = 'https://wa.me/233209557396';
+  function whatsapp(o) {
+    o = o || {};
+    var t = ['Hello SONKA, please help me find a driver.',
+      o.from ? 'From: ' + o.from : null, o.to ? 'To: ' + o.to : null, o.goods ? 'Goods: ' + o.goods : null,
+      o.vehicle ? 'Vehicle: ' + o.vehicle : null, o.when ? 'When: ' + o.when : null, o.ref ? 'Request: ' + o.ref : null
+    ].filter(Boolean).join('\n');
+    return WHATSAPP + '?text=' + encodeURIComponent(t);
+  }
+  function whatsappDraft() {
+    return whatsapp({ from: pickupText() || $('#pickup').value.trim(), to: draft.dropoff, goods: draft.goods,
+      vehicle: draft.vehicle ? vehicleName(draft.vehicle) : '', when: draft.dropoff ? whenText() : '' });
+  }
   function vehicleName(id) {
     var v = VEHICLES.filter(function (x) { return x.id === id; })[0];
     return v ? v.name : '';
@@ -332,7 +348,9 @@
         client_id: CLIENT_ID, redirect_uri: REDIRECT
       });
       savePass(t, s.remember);
-      notice('You are signed in.', 'good');
+      notice((s.next || 'review') === 'review'
+        ? 'Phone number confirmed. Your request is NOT sent yet: tap "Send request" below.'
+        : 'You are signed in.', 'good');
       return s.next || 'review';
     } catch (e) {
       notice(isNetwork(e) ? friendly(e) : 'Sign-in did not work. Please try again.', 'bad');
@@ -375,7 +393,7 @@
     return {
       pickup: '', vehicle: '', searchVehicle: '', found: '', drivers: [], chosen: [],
       landmark: '', dropoff: '', goods: '', when: 'now', whenDetail: '', price: '',
-      riding: false, loading: false, note: '', t: Date.now()
+      riding: false, loading: false, note: '', sent: false, asked: [], t: Date.now()
     };
   }
   var draft = blankDraft();
@@ -405,9 +423,10 @@
   }
 
   // ── Messages and form errors ──────────────────────────────────────────────
-  function notice(msg, tone) {
+  function notice(msg, tone, wa) {
     var n = $('#notice');
     n.textContent = msg;
+    if (wa) n.appendChild(el('a', { className: 'wa', href: wa, target: '_blank', rel: 'noopener', text: 'WhatsApp SONKA for help' }));
     n.className = 'notice' + (tone ? ' ' + tone : '');
     n.hidden = false;
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
@@ -518,7 +537,8 @@
         notice(r.reason === 'place_not_found' ? 'SONKA could not find "' + pickup + '". Try a nearby landmark, market or the town name.'
           : r.reason === 'outside_ghana' ? 'SONKA works in Ghana only. Check the place and try again.'
           : r.reason === 'no_drivers' ? 'No ' + what + ' within ' + (r.radius_km || 20) + ' km of that place right now. Try another vehicle, or try again a bit later.'
-          : 'No drivers found. Try another place or vehicle.', 'bad');
+          : 'No drivers found. Try another place or vehicle.', 'bad',
+          r.reason === 'outside_ghana' ? null : whatsappDraft());
         return;
       }
       if (draft.pickup !== pickup || draft.searchVehicle !== draft.vehicle) draft.chosen = [];
@@ -531,7 +551,7 @@
       saveDraft();
       go('results');
     } catch (err) {
-      notice(friendly(err), 'bad');
+      notice(friendly(err), 'bad', whatsappDraft());
     } finally {
       idle(btn);
     }
@@ -549,7 +569,8 @@
     draft.drivers.forEach(function (d) {
       var chosen = draft.chosen.indexOf(d.driver_id) >= 0;
       var meta = [d.distance, d.travel_time, d.rating ? '★ ' + d.rating : null,
-        d.completed_trips ? d.completed_trips + ' trip' + (d.completed_trips === 1 ? '' : 's') + ' on SONKA' : 'New on SONKA']
+        d.completed_trips ? d.completed_trips + ' trip' + (d.completed_trips === 1 ? '' : 's') + ' on SONKA' : 'New on SONKA',
+        draft.asked.indexOf(d.driver_id) >= 0 ? 'You already asked this driver' : null]
         .filter(Boolean).join(' · ');
       var choose = el('button', {
         type: 'button', className: 'btn small choose', 'aria-pressed': String(chosen),
@@ -691,6 +712,7 @@
     var signedIn = !!getPass();
     $('#signin-box').hidden = signedIn;
     $('#send-box').hidden = !signedIn;
+    $('#send-hint').hidden = !signedIn;
     $('#send').textContent = 'Send request to ' + chosenNames();
   }
 
@@ -726,7 +748,12 @@
       }
       job = { refs: (r.requests || []).map(function (x) { return x.booking_ref; }), t: Date.now() };
       write(JOB_KEY, job, 'session');
-      draft = Object.assign(blankDraft(), { pickup: draft.pickup, vehicle: draft.vehicle });
+      // Keep the job until a driver takes it: if nobody answers she must not
+      // have to type it all again (jobTaken() clears it).
+      draft.asked = draft.asked.concat(draft.chosen);
+      draft.drivers = [];
+      draft.chosen = [];
+      draft.sent = true;
       saveDraft();
       var names = (r.requests || []).map(function (x) { return x.driver || 'driver'; });
       $('#job').textContent = '';
@@ -737,9 +764,9 @@
         renderReview();
         notice('Please sign in again to send your request.', 'bad');
       } else if (isNetwork(err)) {
-        notice('The connection dropped while sending. Check My bookings before you send it again.', 'bad');
+        notice('The connection dropped while sending. Check My bookings before you send it again.', 'bad', whatsappDraft());
       } else {
-        notice(friendly(err), 'bad');
+        notice(friendly(err), 'bad', whatsappDraft());
       }
     } finally {
       sending = false;
@@ -827,12 +854,40 @@
       card.appendChild(el('div', null, [cancelBtn]));
     }
     if (!bs.some(isOpen) && !booked.length) {
-      card.appendChild(el('div', null, [el('button', {
-        type: 'button', className: 'btn small ghost', text: 'Find other drivers',
-        onclick: function () { clearNotice(); go(draft.drivers.length ? 'results' : 'find'); }
-      })]));
+      var hers = bs.every(function (b) { return b.state === 'cancelled_customer' && !b.closed_reason; }); // she cancelled it herself
+      card.appendChild(el('div', null, [
+        el('button', { type: 'button', className: 'btn small', text: 'Find other drivers', onclick: function () { tryAgain(head); } }),
+        hers ? null : el('a', { className: 'btn small wa', target: '_blank', rel: 'noopener', text: 'WhatsApp SONKA for help',
+          href: whatsapp({ from: head.from, to: head.to, goods: draft.sent ? draft.goods : '', when: draft.sent ? whenText() : '', ref: head.booking_ref }) })
+      ]));
     }
     return card;
+  }
+
+  // Nobody took it: search again at once, with the job still filled in. From
+  // an older booking, or a fresh page, the places come from the booking itself.
+  function tryAgain(b) {
+    clearNotice();
+    var from = String(b.from || '');
+    var same = draft.sent && from.indexOf(draft.pickup) === 0 && draft.pickup;
+    if (!same) {
+      var spot = /^(.*?) \(([^()]*)\)$/.exec(from); // "Kejetia Market (opposite the gate)"
+      draft = Object.assign(blankDraft(), { pickup: (spot ? spot[1] : from).slice(0, 80), landmark: spot ? spot[2].slice(0, 40) : '', dropoff: String(b.to || '').slice(0, 120) });
+    }
+    saveDraft();
+    $('#pickup').value = draft.pickup;
+    renderVehicles();
+    go('find');
+    if (draft.pickup.length >= 2) onFind({ preventDefault: function () {} });
+  }
+
+  // A driver has the job: the next booking starts empty.
+  function jobTaken(list) {
+    if (!draft.sent || !job) return;
+    var taken = list.some(function (b) { return job.refs.indexOf(b.booking_ref) >= 0 && BOOKED.indexOf(b.state) >= 0 && !b.needs_confirmation; });
+    if (!taken) return;
+    draft = Object.assign(blankDraft(), { pickup: draft.pickup, vehicle: draft.vehicle });
+    saveDraft();
   }
 
   async function confirmDriver(b, btn) {
@@ -902,6 +957,7 @@
       var r = await tool('my_bookings', {}, true);
       var list = r.bookings || [];
       lastLoad = Date.now();
+      jobTaken(list);
       if ((current === 'job') !== onJob) return;
       if (onJob) {
         var mine = list.filter(function (b) { return job && job.refs.indexOf(b.booking_ref) >= 0; });
@@ -927,6 +983,25 @@
     } finally {
       loadingList = false;
     }
+  }
+
+  // SONKA's texts ("Kofi accepted, confirm him within 5 minutes") link to this
+  // page. If she is signed in and something is waiting for her, open it rather
+  // than an empty search. Never if she has already started typing.
+  async function openWaiting() {
+    if (!getPass()) return;
+    var before = $('#pickup').value;
+    try {
+      var list = (await tool('my_bookings', {}, true)).bookings || [];
+      var recent = function (b) { return Date.now() - new Date(b.created_at).getTime() < 2 * 3600 * 1000; };
+      var act = list.some(function (b) { return b.needs_confirmation; });
+      var open = list.some(isOpen);
+      var missed = list.length > 0 && list[0].closed_reason === 'no_answer' && recent(list[0]);
+      if (!act && !open && !missed) return;
+      if (current !== 'find' || $('#pickup').value !== before || document.activeElement === $('#pickup')) return;
+      go('mine');
+      if (act) notice('A driver accepted. Confirm him below before the 5 minutes end.', 'good');
+    } catch (e) { /* she can still open My bookings herself */ }
   }
 
   // ── Start ─────────────────────────────────────────────────────────────────
@@ -985,6 +1060,7 @@
       }
     }
     go(next || location.hash.slice(1) || 'find', true);
+    if (!next && current === 'find') openWaiting();
   }
 
   boot();

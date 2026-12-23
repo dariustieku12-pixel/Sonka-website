@@ -5,6 +5,8 @@
 (function () {
   try {
     if (!navigator.sendBeacon) return;
+    // Coming back from SONKA's own sign-in page is not a new visit.
+    if (/[?&]code=/.test(location.search) && /[?&]state=/.test(location.search)) return;
     var r = '';
     if (document.referrer) {
       var u = new URL(document.referrer);
