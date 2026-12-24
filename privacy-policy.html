@@ -113,7 +113,7 @@
     <div class="tagline">Ghana's Cargo Marketplace</div>
 
     <h1>Privacy Policy</h1>
-    <div class="updated">Last updated: 23 December 2026 · Applies to the SONKA app version 1.14 and later, and to sonka.tech (sonkagh.com forwards there)</div>
+    <div class="updated">Last updated: 24 December 2026 · Applies to the SONKA app version 1.14 and later, and to sonka.tech (sonkagh.com forwards there)</div>
 
     <div class="summary">
       <p><strong>In short.</strong> SONKA connects people who need goods moved with drivers. To do that we need your phone number and name, and drivers' locations. If you drive, your location can be used even when the app is closed, so customers can find you. We never sell your information. The iPhone app and our website contain no advertising trackers; the Android app contains Meta's software, which measures our own Facebook and Instagram adverts (<a href="#meta">details</a>). You can delete your account at any time from the app.</p>
@@ -131,7 +131,7 @@
     <ul>
       <li><strong>Phone number</strong>, to create your account and sign you in with a code we text you.</li>
       <li><strong>Name, town and whether you are a customer or a driver</strong>, shown on your profile.</li>
-      <li>Optional: a <strong>profile photo</strong>, a short bio, your preferred language and an email address.</li>
+      <li>Optional: a <strong>profile photo</strong>, a short bio and your preferred language. We hold an <strong>email address</strong> only if you give us one, for example when you write to support.</li>
       <li><strong>When you accepted our terms</strong> and on which device, as proof of agreement.</li>
     </ul>
 
@@ -145,11 +145,11 @@
     <h3>Location</h3>
     <ul>
       <li><strong>Customers:</strong> your location while you use the map and when you make a booking, to show drivers near you and to set pickup and drop-off points.</li>
-      <li><strong>Drivers:</strong> your location while the app is open, and also <strong>in the background, including when the app is closed or not in use</strong>, if you allow it. This keeps you visible to customers nearby and lets us send you jobs on your routes. While SONKA is running, on screen or in the background, your phone reports from about once a minute up to every 20 seconds. Otherwise it checks in about every 15 minutes. We may also send a silent notification to wake the app so your position stays current.</li>
+      <li><strong>Drivers:</strong> your location while the app is open, and also <strong>in the background, including when the app is closed or not in use</strong>, if you allow it. This keeps you visible to customers nearby and lets us send you jobs on your routes. While SONKA is running, on screen or in the background, your phone reports every 20 to 60 seconds. Otherwise it checks in about every 15 minutes. We may also send a silent notification to wake the app so your position stays current.</li>
       <li><strong>During an accepted booking</strong>, the driver's location is shared every few seconds so the customer can follow the trip and see the time to arrival.</li>
     </ul>
-    <p>You can stop location sharing at any time in your phone's settings (Android: Settings → Apps → SONKA → Location; iPhone: Settings → SONKA → Location). Switching the app to customer mode ("Find a Driver") also stops it. Closing the app may not stop it if you allowed location all the time.</p>
-    <p>When sharing stops, no new positions reach us. <strong>Your last position stays on the map and in search</strong>, marked with how old it is, for up to 180 days, so customers can still ring you. To be removed from the map sooner, tap <em>Switch to Customer Only</em> under Profile, delete your account, or ask Help &amp; Support.</p>
+    <p>You can stop location sharing at any time in your phone's settings (Android: Settings → Apps → SONKA → Location; iPhone: Settings → SONKA → Location). Switching the app to customer mode ("Find a Driver") also stops it, but your last position stays on the map. <em>Switch to Customer Only</em> stops it and takes you off the map. Closing the app may not stop it if you allowed location all the time.</p>
+    <p>When sharing stops, no new positions reach us. <strong>Your last position stays on the map and in search</strong>, marked with when SONKA last heard from your phone, for up to 180 days, so customers can still ring you. To be removed from the map sooner, tap <em>Switch to Customer Only</em> under Profile, delete your account, or ask Help &amp; Support.</p>
 
     <h3>If you drive</h3>
     <ul>
@@ -162,8 +162,9 @@
     <h3>What you create in SONKA</h3>
     <ul>
       <li><strong>Messages</strong> you send, including photos, videos and voice notes.</li>
-      <li><strong>Voice job posts:</strong> recordings of up to 90 seconds describing goods to move, with the route and day. Signed-in users can see them on the job board and play them. If you do not choose a pickup place from the list, the job uses your phone's position when you post it as the pickup point, if you have allowed location, and people who see the job can see that point.</li>
+      <li><strong>Voice job posts:</strong> recordings of up to 90 seconds describing goods to move, with the route and day. Signed-in users can see them on the job board and play them. If you do not pick a place from the list, we use where your phone is as the pickup point, if you have allowed location. People who see the job can see it.</li>
       <li><strong>Posts, comments, likes and 24-hour status posts</strong> on the SONKA feed.</li>
+      <li><strong>Adverts you tap:</strong> when you tap the button on a sponsored post, we record which advert, when and your town, to count taps and stop false ones. We also count how many people see each advert, without recording who. The advertiser gets totals only, never who you are. Records of taps are deleted after 90 days.</li>
       <li><strong>Ratings and reviews</strong> after a trip, reports you make, people you block, and messages to our support team. Our team is told about reports and blocks so it can act on them.</li>
     </ul>
 
@@ -171,7 +172,7 @@
     <p>We keep a record each time a customer obtains a driver's number: who asked, which driver and when. See section 5.</p>
 
     <h3>Searching for places</h3>
-    <p>When you type in a place field, the text you type and your approximate location are sent to Google to suggest matching places in Ghana.</p>
+    <p>When you type in a place field, the text you type and your location are sent to Google to suggest matching places in Ghana.</p>
 
     <h3>How you found the app</h3>
     <p>On Android, Google Play tells the app which link it was installed from. If that was a Facebook or Instagram advert, the link carries identifiers of the advert campaign.</p>
@@ -244,6 +245,7 @@
       <li><strong>Cloudinary</strong>: stores photos, videos and voice recordings you upload.</li>
       <li><strong>Expo</strong> and <strong>Google Firebase Cloud Messaging</strong>: deliver push notifications, including their text.</li>
       <li><strong>Google Maps Platform</strong>: shows maps, suggests places as you type, and helps calculate routes and travel times. It receives the locations and searches involved. Google's use is described in the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</li>
+      <li><strong>OpenStreetMap services</strong> (map pictures, place search and the OSRM route planner): used when Google's are not available, for example on phones without Google Play. They receive the part of the map you are looking at, the place typed, or the two ends of a route. Never your name or phone number.</li>
       <li><strong>Arkesel</strong>: sends our SMS messages: sign-in codes, payment and subscription reminders, and booking updates. When you send a booking, the driver may get a text with your first name, the pickup and the drop-off, never your phone number.</li>
       <li><strong>Google Play</strong>: distributes the app on Android and tells us the link it was installed from.</li>
       <li><strong>Meta Platforms</strong>: measures SONKA's adverts on Android, as described under <a href="#meta">How you found the app</a>. Meta is not our processor; its use is described in the <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Meta Privacy Policy</a>.</li>
@@ -275,7 +277,7 @@
     <ul>
       <li><strong>ask for a copy</strong> of the personal information we hold about you;</li>
       <li><strong>ask us to correct</strong> anything that is wrong. You can change most of it yourself in the app under Edit Profile;</li>
-      <li><strong>ask us to delete</strong> your information. In the app, open Profile → Delete Account, or use the <a href="https://sonka.tech/delete-account.html">account deletion page</a>;</li>
+      <li><strong>ask us to delete</strong> your information. In the app, open Profile → Delete my account, or use the <a href="https://sonka.tech/delete-account.html">account deletion page</a>;</li>
       <li><strong>object</strong> to how we use your information, or <strong>withdraw consent</strong> (for example, turn off location or notifications in your phone's settings);</li>
       <li><strong>complain</strong> to the Data Protection Commission of Ghana (<a href="https://dataprotection.org.gh" rel="noopener">dataprotection.org.gh</a>) if you think we have mishandled your information.</li>
     </ul>
